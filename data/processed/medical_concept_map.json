@@ -1,0 +1,314 @@
+[
+  {
+    "canonical_symptom": "fever",
+    "aliases": [
+      "feva",
+      "feba",
+      "hot",
+      "hed hot",
+      "bodi hot",
+      "body hot",
+      "hot skin"
+    ],
+    "weight": 5,
+    "severity_hint": "moderate"
+  },
+  {
+    "canonical_symptom": "cough",
+    "aliases": [
+      "kof",
+      "cough",
+      "kof olataim"
+    ],
+    "weight": 4,
+    "severity_hint": "mild"
+  },
+  {
+    "canonical_symptom": "cold symptoms",
+    "aliases": [
+      "kol",
+      "cold",
+      "snek",
+      "sneeze",
+      "rani nos",
+      "runny nose",
+      "blok nos",
+      "blocked nose"
+    ],
+    "weight": 3,
+    "severity_hint": "mild"
+  },
+  {
+    "canonical_symptom": "breathing difficulty",
+    "aliases": [
+      "kan briit gud",
+      "kan briit",
+      "no kyan briit",
+      "sot win",
+      "sotwind",
+      "breathlessness",
+      "hard to breathe"
+    ],
+    "weight": 7,
+    "severity_hint": "severe"
+  },
+  {
+    "canonical_symptom": "chest pain",
+    "aliases": [
+      "chest pein",
+      "bad chest",
+      "hat pein",
+      "chest pain"
+    ],
+    "weight": 8,
+    "severity_hint": "severe"
+  },
+  {
+    "canonical_symptom": "stomach pain",
+    "aliases": [
+      "beli pein",
+      "bad beli",
+      "sikbeli",
+      "stomach pain",
+      "abdominal pain",
+      "belly pain"
+    ],
+    "weight": 6,
+    "severity_hint": "moderate"
+  },
+  {
+    "canonical_symptom": "headache",
+    "aliases": [
+      "hedeik",
+      "hed pein",
+      "run hed",
+      "headache",
+      "head pain"
+    ],
+    "weight": 4,
+    "severity_hint": "moderate"
+  },
+  {
+    "canonical_symptom": "weakness",
+    "aliases": [
+      "wek",
+      "weak",
+      "fil laik pas awt",
+      "very weak"
+    ],
+    "weight": 4,
+    "severity_hint": "moderate"
+  },
+  {
+    "canonical_symptom": "fatigue",
+    "aliases": [
+      "taid",
+      "fatigue",
+      "tired"
+    ],
+    "weight": 3,
+    "severity_hint": "mild"
+  },
+  {
+    "canonical_symptom": "dizziness",
+    "aliases": [
+      "dizi",
+      "dizzy",
+      "dizziness"
+    ],
+    "weight": 4,
+    "severity_hint": "moderate"
+  },
+  {
+    "canonical_symptom": "vomiting",
+    "aliases": [
+      "vomit",
+      "puk",
+      "trou",
+      "throw up"
+    ],
+    "weight": 5,
+    "severity_hint": "moderate"
+  },
+  {
+    "canonical_symptom": "diarrhoea",
+    "aliases": [
+      "ranbeli",
+      "lusbeli",
+      "run belly",
+      "loose belly"
+    ],
+    "weight": 5,
+    "severity_hint": "moderate"
+  },
+  {
+    "canonical_symptom": "nausea",
+    "aliases": [
+      "nakap",
+      "sikbeli",
+      "upset stomach"
+    ],
+    "weight": 4,
+    "severity_hint": "moderate"
+  },
+  {
+    "canonical_symptom": "dehydration",
+    "aliases": [
+      "dry mawth",
+      "dehaidret",
+      "cannot drink",
+      "no drink"
+    ],
+    "weight": 6,
+    "severity_hint": "moderate"
+  },
+  {
+    "canonical_symptom": "rash",
+    "aliases": [
+      "rash",
+      "bad skin"
+    ],
+    "weight": 3,
+    "severity_hint": "mild"
+  },
+  {
+    "canonical_symptom": "itching",
+    "aliases": [
+      "itj",
+      "itch",
+      "itchy skin"
+    ],
+    "weight": 2,
+    "severity_hint": "mild"
+  },
+  {
+    "canonical_symptom": "swelling",
+    "aliases": [
+      "swel",
+      "swollen"
+    ],
+    "weight": 4,
+    "severity_hint": "moderate"
+  },
+  {
+    "canonical_symptom": "bleeding",
+    "aliases": [
+      "blid",
+      "bleed",
+      "bleeding"
+    ],
+    "weight": 8,
+    "severity_hint": "severe"
+  },
+  {
+    "canonical_symptom": "sore throat",
+    "aliases": [
+      "sore throt",
+      "throt so",
+      "sore throat"
+    ],
+    "weight": 3,
+    "severity_hint": "mild"
+  },
+  {
+    "canonical_symptom": "ear pain",
+    "aliases": [
+      "ia pein",
+      "ear pain"
+    ],
+    "weight": 3,
+    "severity_hint": "mild"
+  },
+  {
+    "canonical_symptom": "red eye",
+    "aliases": [
+      "red ai",
+      "red eye"
+    ],
+    "weight": 2,
+    "severity_hint": "mild"
+  },
+  {
+    "canonical_symptom": "blurred vision",
+    "aliases": [
+      "blur ai",
+      "blurred vision"
+    ],
+    "weight": 6,
+    "severity_hint": "moderate"
+  },
+  {
+    "canonical_symptom": "fainting",
+    "aliases": [
+      "pas awt",
+      "faint",
+      "collapse"
+    ],
+    "weight": 8,
+    "severity_hint": "severe"
+  },
+  {
+    "canonical_symptom": "shaking",
+    "aliases": [
+      "shak",
+      "shaking"
+    ],
+    "weight": 4,
+    "severity_hint": "moderate"
+  },
+  {
+    "canonical_symptom": "cramps",
+    "aliases": [
+      "kramp",
+      "cramps"
+    ],
+    "weight": 4,
+    "severity_hint": "moderate"
+  },
+  {
+    "canonical_symptom": "back pain",
+    "aliases": [
+      "bak so",
+      "back pain"
+    ],
+    "weight": 4,
+    "severity_hint": "mild"
+  },
+  {
+    "canonical_symptom": "body pain",
+    "aliases": [
+      "bodi pein",
+      "whole body pain"
+    ],
+    "weight": 4,
+    "severity_hint": "moderate"
+  },
+  {
+    "canonical_symptom": "heavy sweating",
+    "aliases": [
+      "bad swet",
+      "heavy sweating"
+    ],
+    "weight": 5,
+    "severity_hint": "moderate"
+  },
+  {
+    "canonical_symptom": "seizure",
+    "aliases": [
+      "seiza",
+      "fit",
+      "seizure"
+    ],
+    "weight": 9,
+    "severity_hint": "severe"
+  },
+  {
+    "canonical_symptom": "difficulty walking",
+    "aliases": [
+      "hard fo wok",
+      "difficulty walking"
+    ],
+    "weight": 6,
+    "severity_hint": "moderate"
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "phrase": "mi kan briit gud",
+    "english": "I cannot breathe well",
+    "emergency_label": "breathing difficulty"
+  },
+  {
+    "phrase": "mi no kyan briit",
+    "english": "I cannot breathe",
+    "emergency_label": "breathing difficulty"
+  },
+  {
+    "phrase": "mi chest pein bad",
+    "english": "I have severe chest pain",
+    "emergency_label": "severe chest pain"
+  },
+  {
+    "phrase": "mi chest pein",
+    "english": "I have chest pain",
+    "emergency_label": "chest pain"
+  },
+  {
+    "phrase": "mi fil laik pas awt",
+    "english": "I feel like I might faint",
+    "emergency_label": "fainting risk"
+  },
+  {
+    "phrase": "mi pas awt",
+    "english": "I fainted",
+    "emergency_label": "fainting"
+  },
+  {
+    "phrase": "mi blid plenti",
+    "english": "I am bleeding a lot",
+    "emergency_label": "heavy bleeding"
+  },
+  {
+    "phrase": "mi seiza",
+    "english": "I am having a seizure",
+    "emergency_label": "seizure"
+  },
+  {
+    "phrase": "mi no kyan drink woda",
+    "english": "I cannot drink water",
+    "emergency_label": "dehydration risk"
+  },
+  {
+    "phrase": "mi bad bad",
+    "english": "I feel very bad",
+    "emergency_label": "critical condition"
+  },
+  {
+    "phrase": "mi hat pein",
+    "english": "I have heart-area pain",
+    "emergency_label": "chest pain"
+  },
+  {
+    "phrase": "mi hard fo stanap",
+    "english": "It is hard to stand up",
+    "emergency_label": "severe weakness"
+  }
+]

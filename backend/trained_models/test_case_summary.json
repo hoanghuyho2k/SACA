@@ -1,0 +1,7 @@
+{
+  "lr_accuracy": 1.0,
+  "rf_accuracy": 1.0,
+  "svm_accuracy": 1.0,
+  "hybrid_accuracy": 1.0,
+  "total_test_cases": 9
+}

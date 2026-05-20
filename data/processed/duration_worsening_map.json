@@ -1,0 +1,98 @@
+[
+  {
+    "pattern": "bin sik fo wan dei",
+    "english": "sick for one day",
+    "feature": "duration",
+    "value": "1 day"
+  },
+  {
+    "pattern": "bin sik fo tu dei",
+    "english": "sick for two days",
+    "feature": "duration",
+    "value": "2 days"
+  },
+  {
+    "pattern": "bin sik fo tri dei",
+    "english": "sick for three days",
+    "feature": "duration",
+    "value": "3 days"
+  },
+  {
+    "pattern": "fo wan wik",
+    "english": "for one week",
+    "feature": "duration",
+    "value": "1 week"
+  },
+  {
+    "pattern": "fo tu wik",
+    "english": "for two weeks",
+    "feature": "duration",
+    "value": "2 weeks"
+  },
+  {
+    "pattern": "langtaim",
+    "english": "for a long time",
+    "feature": "duration",
+    "value": "long time"
+  },
+  {
+    "pattern": "tudei",
+    "english": "today",
+    "feature": "duration",
+    "value": "today"
+  },
+  {
+    "pattern": "yestadei",
+    "english": "yesterday",
+    "feature": "duration",
+    "value": "1 day"
+  },
+  {
+    "pattern": "ebri taim",
+    "english": "every time",
+    "feature": "frequency",
+    "value": "every time"
+  },
+  {
+    "pattern": "samtaim",
+    "english": "sometimes",
+    "feature": "frequency",
+    "value": "sometimes"
+  },
+  {
+    "pattern": "olataim",
+    "english": "all the time",
+    "feature": "frequency",
+    "value": "all the time"
+  },
+  {
+    "pattern": "plenti taim",
+    "english": "many times",
+    "feature": "frequency",
+    "value": "many times"
+  },
+  {
+    "pattern": "mo bad nau",
+    "english": "worse now",
+    "feature": "worsening",
+    "value": "worse"
+  },
+  {
+    "pattern": "stil sik",
+    "english": "still sick",
+    "feature": "worsening",
+    "value": "same"
+  },
+  {
+    "pattern": "beta liklbit",
+    "english": "a little better",
+    "feature": "worsening",
+    "value": "better"
+  },
+  {
+    "pattern": "bad bad",
+    "english": "very bad",
+    "feature": "intensity",
+    "value": "high"
+  }
+]

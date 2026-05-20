@@ -1,0 +1,22 @@
+[
+  {
+    "canonical_symptom": "stomach pain",
+    "aliases": ["beli pein", "stomach pain", "belly pain"],
+    "severity_hint": "moderate"
+  },
+  {
+    "canonical_symptom": "fever",
+    "aliases": ["hed hot", "fever", "hot body"],
+    "severity_hint": "moderate"
+  },
+  {
+    "canonical_symptom": "chest pain",
+    "aliases": ["chest pein", "chest pain"],
+    "severity_hint": "severe"
+  },
+  {
+    "canonical_symptom": "breathing difficulty",
+    "aliases": ["kan briit gud", "cannot breathe", "breathing difficulty"],
+    "severity_hint": "severe"
+  }
+]

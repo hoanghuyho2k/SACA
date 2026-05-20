@@ -1,0 +1,479 @@
+[
+  {
+    "kriol_phrase": "mi beli pein",
+    "english": "I have stomach pain",
+    "symptoms": [
+      "stomach pain"
+    ]
+  },
+  {
+    "kriol_phrase": "mi hed hot",
+    "english": "I have fever",
+    "symptoms": [
+      "fever"
+    ]
+  },
+  {
+    "kriol_phrase": "mi chest pein",
+    "english": "I have chest pain",
+    "symptoms": [
+      "chest pain"
+    ]
+  },
+  {
+    "kriol_phrase": "mi kan briit gud",
+    "english": "I cannot breathe well",
+    "symptoms": [
+      "breathing difficulty"
+    ]
+  },
+  {
+    "kriol_phrase": "mi bin sik fo tu dei",
+    "english": "I have been sick for two days",
+    "symptoms": [
+      "illness"
+    ],
+    "duration": "2 days"
+  },
+  {
+    "kriol_phrase": "mi gat feva",
+    "english": "I have fever",
+    "symptoms": [
+      "fever"
+    ]
+  },
+  {
+    "kriol_phrase": "mi gat kof",
+    "english": "I have cough",
+    "symptoms": [
+      "cough"
+    ]
+  },
+  {
+    "kriol_phrase": "mi gat kol",
+    "english": "I have a cold",
+    "symptoms": [
+      "cold symptoms"
+    ]
+  },
+  {
+    "kriol_phrase": "mi gat hedeik",
+    "english": "I have headache",
+    "symptoms": [
+      "headache"
+    ]
+  },
+  {
+    "kriol_phrase": "mi hed pein",
+    "english": "My head hurts",
+    "symptoms": [
+      "headache"
+    ]
+  },
+  {
+    "kriol_phrase": "mi gat dizi",
+    "english": "I feel dizzy",
+    "symptoms": [
+      "dizziness"
+    ]
+  },
+  {
+    "kriol_phrase": "mi taid",
+    "english": "I am tired",
+    "symptoms": [
+      "fatigue"
+    ]
+  },
+  {
+    "kriol_phrase": "mi wek",
+    "english": "I feel weak",
+    "symptoms": [
+      "weakness"
+    ]
+  },
+  {
+    "kriol_phrase": "mi bodi hot",
+    "english": "My body feels hot",
+    "symptoms": [
+      "fever"
+    ]
+  },
+  {
+    "kriol_phrase": "mi gat sot win",
+    "english": "I have shortness of breath",
+    "symptoms": [
+      "breathing difficulty"
+    ]
+  },
+  {
+    "kriol_phrase": "mi no kyan briit",
+    "english": "I cannot breathe",
+    "symptoms": [
+      "breathing difficulty"
+    ]
+  },
+  {
+    "kriol_phrase": "mi brethad sot",
+    "english": "My breathing is short",
+    "symptoms": [
+      "breathing difficulty"
+    ]
+  },
+  {
+    "kriol_phrase": "mi chest bad",
+    "english": "My chest feels bad",
+    "symptoms": [
+      "chest pain"
+    ]
+  },
+  {
+    "kriol_phrase": "mi chest pein bad",
+    "english": "I have severe chest pain",
+    "symptoms": [
+      "chest pain"
+    ],
+    "intensity": "high"
+  },
+  {
+    "kriol_phrase": "mi kof olataim",
+    "english": "I keep coughing",
+    "symptoms": [
+      "cough"
+    ],
+    "frequency": "all_the_time"
+  },
+  {
+    "kriol_phrase": "mi snek plenti",
+    "english": "I sneeze a lot",
+    "symptoms": [
+      "sneezing"
+    ]
+  },
+  {
+    "kriol_phrase": "mi nos ran",
+    "english": "My nose is running",
+    "symptoms": [
+      "runny nose"
+    ]
+  },
+  {
+    "kriol_phrase": "mi nos blok",
+    "english": "My nose is blocked",
+    "symptoms": [
+      "blocked nose"
+    ]
+  },
+  {
+    "kriol_phrase": "mi throt so",
+    "english": "My throat is sore",
+    "symptoms": [
+      "sore throat"
+    ]
+  },
+  {
+    "kriol_phrase": "mi ia pein",
+    "english": "My ear hurts",
+    "symptoms": [
+      "ear pain"
+    ]
+  },
+  {
+    "kriol_phrase": "mi ai red",
+    "english": "My eye is red",
+    "symptoms": [
+      "red eye"
+    ]
+  },
+  {
+    "kriol_phrase": "mi ai blur",
+    "english": "My vision is blurry",
+    "symptoms": [
+      "blurred vision"
+    ]
+  },
+  {
+    "kriol_phrase": "mi gat rash",
+    "english": "I have a rash",
+    "symptoms": [
+      "rash"
+    ]
+  },
+  {
+    "kriol_phrase": "mi skin itj",
+    "english": "My skin is itchy",
+    "symptoms": [
+      "itching"
+    ]
+  },
+  {
+    "kriol_phrase": "mi skin swel",
+    "english": "My skin is swollen",
+    "symptoms": [
+      "swelling"
+    ]
+  },
+  {
+    "kriol_phrase": "mi blid",
+    "english": "I am bleeding",
+    "symptoms": [
+      "bleeding"
+    ]
+  },
+  {
+    "kriol_phrase": "mi puk",
+    "english": "I am vomiting",
+    "symptoms": [
+      "vomiting"
+    ]
+  },
+  {
+    "kriol_phrase": "mi vomit plenti",
+    "english": "I am vomiting many times",
+    "symptoms": [
+      "vomiting"
+    ],
+    "frequency": "many_times"
+  },
+  {
+    "kriol_phrase": "mi gat ranbeli",
+    "english": "I have diarrhoea",
+    "symptoms": [
+      "diarrhoea"
+    ]
+  },
+  {
+    "kriol_phrase": "mi lusbeli",
+    "english": "I have diarrhoea",
+    "symptoms": [
+      "diarrhoea"
+    ]
+  },
+  {
+    "kriol_phrase": "mi sikbeli",
+    "english": "I feel sick in the stomach",
+    "symptoms": [
+      "nausea",
+      "stomach pain"
+    ]
+  },
+  {
+    "kriol_phrase": "mi no kan it",
+    "english": "I cannot eat",
+    "symptoms": [
+      "cannot eat"
+    ]
+  },
+  {
+    "kriol_phrase": "mi no kan drink",
+    "english": "I cannot drink",
+    "symptoms": [
+      "cannot drink"
+    ]
+  },
+  {
+    "kriol_phrase": "mi mawth drai",
+    "english": "My mouth is dry",
+    "symptoms": [
+      "dry mouth",
+      "dehydration"
+    ]
+  },
+  {
+    "kriol_phrase": "mi feel dehaidret",
+    "english": "I feel dehydrated",
+    "symptoms": [
+      "dehydration"
+    ]
+  },
+  {
+    "kriol_phrase": "mi pas awt",
+    "english": "I fainted",
+    "symptoms": [
+      "fainting"
+    ]
+  },
+  {
+    "kriol_phrase": "mi fil laik pas awt",
+    "english": "I feel like I might faint",
+    "symptoms": [
+      "fainting",
+      "severe weakness"
+    ]
+  },
+  {
+    "kriol_phrase": "mi shak",
+    "english": "I am shaking",
+    "symptoms": [
+      "shaking"
+    ]
+  },
+  {
+    "kriol_phrase": "mi gat kramp",
+    "english": "I have cramps",
+    "symptoms": [
+      "cramps"
+    ]
+  },
+  {
+    "kriol_phrase": "mi bak so",
+    "english": "My back is sore",
+    "symptoms": [
+      "back pain"
+    ]
+  },
+  {
+    "kriol_phrase": "mi leg so",
+    "english": "My leg is sore",
+    "symptoms": [
+      "leg pain"
+    ]
+  },
+  {
+    "kriol_phrase": "mi fut so",
+    "english": "My foot is sore",
+    "symptoms": [
+      "foot pain"
+    ]
+  },
+  {
+    "kriol_phrase": "mi han so",
+    "english": "My hand is sore",
+    "symptoms": [
+      "hand pain"
+    ]
+  },
+  {
+    "kriol_phrase": "mi no slip gud",
+    "english": "I cannot sleep well",
+    "symptoms": [
+      "sleep problem"
+    ]
+  },
+  {
+    "kriol_phrase": "mi slipi olataim",
+    "english": "I am sleepy all the time",
+    "symptoms": [
+      "drowsiness"
+    ]
+  },
+  {
+    "kriol_phrase": "mi hard fo wok",
+    "english": "It is hard to walk",
+    "symptoms": [
+      "difficulty walking"
+    ]
+  },
+  {
+    "kriol_phrase": "mi hard fo stanap",
+    "english": "It is hard to stand up",
+    "symptoms": [
+      "difficulty standing"
+    ]
+  },
+  {
+    "kriol_phrase": "mi bad pein longtaim",
+    "english": "I have had bad pain for a long time",
+    "symptoms": [
+      "severe pain"
+    ],
+    "duration": "long_time"
+  },
+  {
+    "kriol_phrase": "mi bodi hot fo tri dei",
+    "english": "My body has been hot for three days",
+    "symptoms": [
+      "fever"
+    ],
+    "duration": "3 days"
+  },
+  {
+    "kriol_phrase": "mi kof fo wan wik",
+    "english": "I have had a cough for one week",
+    "symptoms": [
+      "cough"
+    ],
+    "duration": "1 week"
+  },
+  {
+    "kriol_phrase": "mi pein mo bad nau",
+    "english": "The pain is getting worse now",
+    "symptoms": [
+      "worsening pain"
+    ],
+    "worsening": "yes"
+  },
+  {
+    "kriol_phrase": "mi stil sik",
+    "english": "I am still sick",
+    "symptoms": [
+      "illness"
+    ],
+    "worsening": "same"
+  },
+  {
+    "kriol_phrase": "mi beta liklbit",
+    "english": "I am a little better",
+    "symptoms": [
+      "improving condition"
+    ],
+    "worsening": "better"
+  },
+  {
+    "kriol_phrase": "mi no gud",
+    "english": "I do not feel well",
+    "symptoms": [
+      "general illness"
+    ]
+  },
+  {
+    "kriol_phrase": "mi feel bad",
+    "english": "I feel bad",
+    "symptoms": [
+      "general illness"
+    ]
+  },
+  {
+    "kriol_phrase": "mi bad bad",
+    "english": "I feel very bad",
+    "symptoms": [
+      "general illness"
+    ],
+    "intensity": "high"
+  },
+  {
+    "kriol_phrase": "mi bodi pein",
+    "english": "My whole body hurts",
+    "symptoms": [
+      "body pain"
+    ]
+  },
+  {
+    "kriol_phrase": "mi gat bad swet",
+    "english": "I am sweating heavily",
+    "symptoms": [
+      "heavy sweating"
+    ]
+  },
+  {
+    "kriol_phrase": "mi seiza",
+    "english": "I am having a seizure",
+    "symptoms": [
+      "seizure"
+    ]
+  },
+  {
+    "kriol_phrase": "mi hat pein",
+    "english": "I have heart-area pain",
+    "symptoms": [
+      "chest pain"
+    ]
+  },
+  {
+    "kriol_phrase": "mi no kyan drink woda",
+    "english": "I cannot drink water",
+    "symptoms": [
+      "cannot drink",
+      "dehydration"
+    ]
+  }
+]

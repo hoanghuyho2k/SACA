@@ -1,0 +1,10 @@
+test_case,expected,lr_pred,lr_correct,rf_pred,rf_correct,svm_pred,svm_correct,hybrid_pred,hybrid_correct,hybrid_decision_type
+Mild general illness,mild,mild,True,mild,True,mild,True,mild,True,random_forest_high_conf
+Mild cough only,mild,mild,True,mild,True,mild,True,mild,True,random_forest_high_conf
+Mild fatigue,mild,mild,True,mild,True,mild,True,mild,True,random_forest_high_conf
+Moderate fever case,moderate,moderate,True,moderate,True,moderate,True,moderate,True,rf_svm_agree
+Moderate stomach pain,moderate,moderate,True,moderate,True,moderate,True,moderate,True,rf_svm_agree
+Moderate diarrhoea and vomiting,moderate,moderate,True,moderate,True,moderate,True,moderate,True,random_forest_high_conf
+Severe breathing emergency,severe,severe,True,severe,True,severe,True,severe,True,rule_based_emergency
+Severe chest pain,severe,severe,True,severe,True,severe,True,severe,True,rule_based_emergency
+Severe widespread pain,severe,severe,True,severe,True,severe,True,severe,True,rule_based_emergency

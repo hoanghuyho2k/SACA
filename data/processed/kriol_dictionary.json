@@ -1,0 +1,1340 @@
+[
+  {
+    "kriol": "sik",
+    "variants": [
+      "ill",
+      "no gud"
+    ],
+    "english": [
+      "sick",
+      "ill"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "feva",
+    "variants": [
+      "feba",
+      "hot"
+    ],
+    "english": [
+      "fever",
+      "hot"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "kof",
+    "variants": [
+      "cough"
+    ],
+    "english": [
+      "cough"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "kol",
+    "variants": [
+      "cold"
+    ],
+    "english": [
+      "cold"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "snek",
+    "variants": [
+      "sneeze"
+    ],
+    "english": [
+      "sneeze"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "sot win",
+    "variants": [
+      "sore wind"
+    ],
+    "english": [
+      "shortness of breath",
+      "wheeze"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "briit",
+    "variants": [
+      "breet",
+      "breathe"
+    ],
+    "english": [
+      "breathe"
+    ],
+    "type": "action",
+    "category": "health"
+  },
+  {
+    "kriol": "kan",
+    "variants": [
+      "can't",
+      "cant",
+      "kyan"
+    ],
+    "english": [
+      "cannot"
+    ],
+    "type": "modifier",
+    "category": "general"
+  },
+  {
+    "kriol": "gasp",
+    "variants": [],
+    "english": [
+      "gasp"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "swel",
+    "variants": [
+      "swollen"
+    ],
+    "english": [
+      "swelling",
+      "swollen"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "itj",
+    "variants": [
+      "itch"
+    ],
+    "english": [
+      "itch",
+      "itching"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "rash",
+    "variants": [],
+    "english": [
+      "rash"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "blid",
+    "variants": [
+      "bleed",
+      "bleeding"
+    ],
+    "english": [
+      "bleeding",
+      "bleed"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "bruuz",
+    "variants": [
+      "bruise"
+    ],
+    "english": [
+      "bruise"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "so",
+    "variants": [
+      "sore"
+    ],
+    "english": [
+      "sore",
+      "painful"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "pein",
+    "variants": [
+      "pain"
+    ],
+    "english": [
+      "pain"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "hedeik",
+    "variants": [
+      "headache"
+    ],
+    "english": [
+      "headache"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "dizi",
+    "variants": [
+      "dizzy"
+    ],
+    "english": [
+      "dizzy",
+      "dizziness"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "slipi",
+    "variants": [
+      "sleepy"
+    ],
+    "english": [
+      "sleepy",
+      "drowsy"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "wek",
+    "variants": [
+      "weak"
+    ],
+    "english": [
+      "weak",
+      "weakness"
+    ],
+    "type": "condition",
+    "category": "health"
+  },
+  {
+    "kriol": "taid",
+    "variants": [
+      "tired",
+      "fatigue"
+    ],
+    "english": [
+      "tired",
+      "fatigue"
+    ],
+    "type": "condition",
+    "category": "health"
+  },
+  {
+    "kriol": "pas awt",
+    "variants": [
+      "faint"
+    ],
+    "english": [
+      "faint",
+      "pass out"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "wobul",
+    "variants": [
+      "wobble"
+    ],
+    "english": [
+      "unsteady"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "shak",
+    "variants": [
+      "shake",
+      "shaky"
+    ],
+    "english": [
+      "shake",
+      "shaky"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "hot",
+    "variants": [],
+    "english": [
+      "hot",
+      "fever"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "kolbodi",
+    "variants": [
+      "cold body"
+    ],
+    "english": [
+      "chills",
+      "cold body"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "swet",
+    "variants": [
+      "sweat"
+    ],
+    "english": [
+      "sweat",
+      "sweating"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "trou",
+    "variants": [
+      "throw"
+    ],
+    "english": [
+      "vomit"
+    ],
+    "type": "action",
+    "category": "health"
+  },
+  {
+    "kriol": "vomit",
+    "variants": [],
+    "english": [
+      "vomit",
+      "vomiting"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "puk",
+    "variants": [
+      "puke"
+    ],
+    "english": [
+      "vomit",
+      "vomiting"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "ranbeli",
+    "variants": [
+      "run belly"
+    ],
+    "english": [
+      "diarrhoea"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "lusbeli",
+    "variants": [
+      "loose belly"
+    ],
+    "english": [
+      "diarrhoea"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "sikbeli",
+    "variants": [
+      "sick belly"
+    ],
+    "english": [
+      "nausea",
+      "upset stomach"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "nakap",
+    "variants": [
+      "nausea"
+    ],
+    "english": [
+      "nausea"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "blo",
+    "variants": [
+      "blow"
+    ],
+    "english": [
+      "bloating"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "beli",
+    "variants": [
+      "belly"
+    ],
+    "english": [
+      "stomach",
+      "belly"
+    ],
+    "type": "body_part",
+    "category": "body"
+  },
+  {
+    "kriol": "gat",
+    "variants": [
+      "gut"
+    ],
+    "english": [
+      "stomach",
+      "gut"
+    ],
+    "type": "body_part",
+    "category": "body"
+  },
+  {
+    "kriol": "chest",
+    "variants": [],
+    "english": [
+      "chest"
+    ],
+    "type": "body_part",
+    "category": "body"
+  },
+  {
+    "kriol": "hed",
+    "variants": [
+      "head"
+    ],
+    "english": [
+      "head"
+    ],
+    "type": "body_part",
+    "category": "body"
+  },
+  {
+    "kriol": "nek",
+    "variants": [
+      "neck"
+    ],
+    "english": [
+      "neck"
+    ],
+    "type": "body_part",
+    "category": "body"
+  },
+  {
+    "kriol": "throt",
+    "variants": [
+      "throat"
+    ],
+    "english": [
+      "throat"
+    ],
+    "type": "body_part",
+    "category": "body"
+  },
+  {
+    "kriol": "ey",
+    "variants": [
+      "eye"
+    ],
+    "english": [
+      "eye"
+    ],
+    "type": "body_part",
+    "category": "body"
+  },
+  {
+    "kriol": "ia",
+    "variants": [
+      "ear"
+    ],
+    "english": [
+      "ear"
+    ],
+    "type": "body_part",
+    "category": "body"
+  },
+  {
+    "kriol": "nos",
+    "variants": [
+      "nose"
+    ],
+    "english": [
+      "nose"
+    ],
+    "type": "body_part",
+    "category": "body"
+  },
+  {
+    "kriol": "mawth",
+    "variants": [
+      "mouth"
+    ],
+    "english": [
+      "mouth"
+    ],
+    "type": "body_part",
+    "category": "body"
+  },
+  {
+    "kriol": "bak",
+    "variants": [
+      "back"
+    ],
+    "english": [
+      "back"
+    ],
+    "type": "body_part",
+    "category": "body"
+  },
+  {
+    "kriol": "leg",
+    "variants": [],
+    "english": [
+      "leg"
+    ],
+    "type": "body_part",
+    "category": "body"
+  },
+  {
+    "kriol": "han",
+    "variants": [
+      "hand"
+    ],
+    "english": [
+      "hand"
+    ],
+    "type": "body_part",
+    "category": "body"
+  },
+  {
+    "kriol": "fut",
+    "variants": [
+      "foot"
+    ],
+    "english": [
+      "foot"
+    ],
+    "type": "body_part",
+    "category": "body"
+  },
+  {
+    "kriol": "skin",
+    "variants": [],
+    "english": [
+      "skin"
+    ],
+    "type": "body_part",
+    "category": "body"
+  },
+  {
+    "kriol": "bodi",
+    "variants": [
+      "body"
+    ],
+    "english": [
+      "body"
+    ],
+    "type": "body_part",
+    "category": "body"
+  },
+  {
+    "kriol": "hat",
+    "variants": [
+      "heart"
+    ],
+    "english": [
+      "heart"
+    ],
+    "type": "body_part",
+    "category": "body"
+  },
+  {
+    "kriol": "lung",
+    "variants": [
+      "lungs"
+    ],
+    "english": [
+      "lung",
+      "lungs"
+    ],
+    "type": "body_part",
+    "category": "body"
+  },
+  {
+    "kriol": "hede hot",
+    "variants": [
+      "hed hot"
+    ],
+    "english": [
+      "fever",
+      "head hot"
+    ],
+    "type": "phrase_token",
+    "category": "health"
+  },
+  {
+    "kriol": "sot",
+    "variants": [
+      "short"
+    ],
+    "english": [
+      "short"
+    ],
+    "type": "modifier",
+    "category": "general"
+  },
+  {
+    "kriol": "bad",
+    "variants": [
+      "really bad",
+      "very bad"
+    ],
+    "english": [
+      "bad",
+      "severe"
+    ],
+    "type": "modifier",
+    "category": "general"
+  },
+  {
+    "kriol": "big",
+    "variants": [],
+    "english": [
+      "big",
+      "strong"
+    ],
+    "type": "modifier",
+    "category": "general"
+  },
+  {
+    "kriol": "lil",
+    "variants": [
+      "little"
+    ],
+    "english": [
+      "little",
+      "mild"
+    ],
+    "type": "modifier",
+    "category": "general"
+  },
+  {
+    "kriol": "mo",
+    "variants": [
+      "more"
+    ],
+    "english": [
+      "more"
+    ],
+    "type": "modifier",
+    "category": "general"
+  },
+  {
+    "kriol": "stil",
+    "variants": [
+      "still"
+    ],
+    "english": [
+      "still"
+    ],
+    "type": "modifier",
+    "category": "general"
+  },
+  {
+    "kriol": "wos",
+    "variants": [
+      "worse"
+    ],
+    "english": [
+      "worse"
+    ],
+    "type": "modifier",
+    "category": "general"
+  },
+  {
+    "kriol": "beta",
+    "variants": [
+      "better"
+    ],
+    "english": [
+      "better"
+    ],
+    "type": "modifier",
+    "category": "general"
+  },
+  {
+    "kriol": "nau",
+    "variants": [
+      "now"
+    ],
+    "english": [
+      "now"
+    ],
+    "type": "time",
+    "category": "general"
+  },
+  {
+    "kriol": "tudei",
+    "variants": [
+      "today"
+    ],
+    "english": [
+      "today"
+    ],
+    "type": "time",
+    "category": "general"
+  },
+  {
+    "kriol": "yestadei",
+    "variants": [
+      "yesterday"
+    ],
+    "english": [
+      "yesterday"
+    ],
+    "type": "time",
+    "category": "general"
+  },
+  {
+    "kriol": "bin",
+    "variants": [
+      "been"
+    ],
+    "english": [
+      "have been",
+      "past marker"
+    ],
+    "type": "grammar",
+    "category": "general"
+  },
+  {
+    "kriol": "fo",
+    "variants": [
+      "for"
+    ],
+    "english": [
+      "for"
+    ],
+    "type": "grammar",
+    "category": "general"
+  },
+  {
+    "kriol": "wan",
+    "variants": [
+      "one"
+    ],
+    "english": [
+      "one"
+    ],
+    "type": "number",
+    "category": "general"
+  },
+  {
+    "kriol": "tu",
+    "variants": [
+      "two"
+    ],
+    "english": [
+      "two"
+    ],
+    "type": "number",
+    "category": "general"
+  },
+  {
+    "kriol": "tri",
+    "variants": [
+      "three"
+    ],
+    "english": [
+      "three"
+    ],
+    "type": "number",
+    "category": "general"
+  },
+  {
+    "kriol": "dei",
+    "variants": [
+      "day"
+    ],
+    "english": [
+      "day"
+    ],
+    "type": "time",
+    "category": "general"
+  },
+  {
+    "kriol": "wik",
+    "variants": [
+      "week"
+    ],
+    "english": [
+      "week"
+    ],
+    "type": "time",
+    "category": "general"
+  },
+  {
+    "kriol": "kwik",
+    "variants": [
+      "quick"
+    ],
+    "english": [
+      "quick"
+    ],
+    "type": "modifier",
+    "category": "general"
+  },
+  {
+    "kriol": "langtaim",
+    "variants": [
+      "long time"
+    ],
+    "english": [
+      "long time"
+    ],
+    "type": "time",
+    "category": "general"
+  },
+  {
+    "kriol": "ebri taim",
+    "variants": [
+      "every time"
+    ],
+    "english": [
+      "every time"
+    ],
+    "type": "frequency",
+    "category": "general"
+  },
+  {
+    "kriol": "samtaim",
+    "variants": [
+      "sometimes"
+    ],
+    "english": [
+      "sometimes"
+    ],
+    "type": "frequency",
+    "category": "general"
+  },
+  {
+    "kriol": "olataim",
+    "variants": [
+      "all the time"
+    ],
+    "english": [
+      "all the time"
+    ],
+    "type": "frequency",
+    "category": "general"
+  },
+  {
+    "kriol": "lilbit",
+    "variants": [
+      "little bit"
+    ],
+    "english": [
+      "a little"
+    ],
+    "type": "modifier",
+    "category": "general"
+  },
+  {
+    "kriol": "plenti",
+    "variants": [
+      "many times"
+    ],
+    "english": [
+      "many",
+      "many times"
+    ],
+    "type": "frequency",
+    "category": "general"
+  },
+  {
+    "kriol": "drink",
+    "variants": [
+      "dringk"
+    ],
+    "english": [
+      "drink"
+    ],
+    "type": "action",
+    "category": "health"
+  },
+  {
+    "kriol": "it",
+    "variants": [
+      "eat"
+    ],
+    "english": [
+      "eat"
+    ],
+    "type": "action",
+    "category": "health"
+  },
+  {
+    "kriol": "woda",
+    "variants": [
+      "water"
+    ],
+    "english": [
+      "water"
+    ],
+    "type": "health_item",
+    "category": "health"
+  },
+  {
+    "kriol": "tablet",
+    "variants": [
+      "medicine"
+    ],
+    "english": [
+      "tablet",
+      "medicine"
+    ],
+    "type": "health_item",
+    "category": "health"
+  },
+  {
+    "kriol": "suga",
+    "variants": [
+      "sugar"
+    ],
+    "english": [
+      "sugar"
+    ],
+    "type": "health_item",
+    "category": "health"
+  },
+  {
+    "kriol": "sikmob",
+    "variants": [
+      "sick people"
+    ],
+    "english": [
+      "sick people"
+    ],
+    "type": "general",
+    "category": "health"
+  },
+  {
+    "kriol": "poizin",
+    "variants": [
+      "poison"
+    ],
+    "english": [
+      "poison"
+    ],
+    "type": "health_item",
+    "category": "health"
+  },
+  {
+    "kriol": "sotwind",
+    "variants": [
+      "short wind"
+    ],
+    "english": [
+      "shortness of breath"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "blok nos",
+    "variants": [
+      "blocked nose"
+    ],
+    "english": [
+      "blocked nose"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "rani nos",
+    "variants": [
+      "runny nose"
+    ],
+    "english": [
+      "runny nose"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "red ai",
+    "variants": [
+      "red eye"
+    ],
+    "english": [
+      "red eye"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "blur ai",
+    "variants": [
+      "blur eye"
+    ],
+    "english": [
+      "blurred vision"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "ring ia",
+    "variants": [
+      "ringing ear"
+    ],
+    "english": [
+      "ringing in ear"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "sore throt",
+    "variants": [
+      "sore throat"
+    ],
+    "english": [
+      "sore throat"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "run hed",
+    "variants": [
+      "runny head"
+    ],
+    "english": [
+      "headache",
+      "sinus pressure"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "bad hed",
+    "variants": [
+      "bad head"
+    ],
+    "english": [
+      "severe headache"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "bad chest",
+    "variants": [],
+    "english": [
+      "severe chest problem"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "bad beli",
+    "variants": [],
+    "english": [
+      "severe stomach problem"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "dry mawth",
+    "variants": [
+      "dry mouth"
+    ],
+    "english": [
+      "dry mouth"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "dehaidret",
+    "variants": [
+      "dehydrated"
+    ],
+    "english": [
+      "dehydrated"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "no it",
+    "variants": [
+      "cannot eat"
+    ],
+    "english": [
+      "cannot eat"
+    ],
+    "type": "phrase_token",
+    "category": "health"
+  },
+  {
+    "kriol": "no drink",
+    "variants": [
+      "cannot drink"
+    ],
+    "english": [
+      "cannot drink"
+    ],
+    "type": "phrase_token",
+    "category": "health"
+  },
+  {
+    "kriol": "bad swet",
+    "variants": [
+      "heavy sweating"
+    ],
+    "english": [
+      "heavy sweating"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "seiza",
+    "variants": [
+      "seizure",
+      "fit"
+    ],
+    "english": [
+      "seizure",
+      "fit"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "kramp",
+    "variants": [
+      "cramp"
+    ],
+    "english": [
+      "cramp"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "stif",
+    "variants": [
+      "stiff"
+    ],
+    "english": [
+      "stiff"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "hot skin",
+    "variants": [],
+    "english": [
+      "hot skin",
+      "fever"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "sore bak",
+    "variants": [
+      "back pain"
+    ],
+    "english": [
+      "back pain"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "sore leg",
+    "variants": [
+      "leg pain"
+    ],
+    "english": [
+      "leg pain"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "sore han",
+    "variants": [
+      "hand pain"
+    ],
+    "english": [
+      "hand pain"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "sore fut",
+    "variants": [
+      "foot pain"
+    ],
+    "english": [
+      "foot pain"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "sore ia",
+    "variants": [
+      "ear pain"
+    ],
+    "english": [
+      "ear pain"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "sore ai",
+    "variants": [
+      "eye pain"
+    ],
+    "english": [
+      "eye pain"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "bad skin",
+    "variants": [],
+    "english": [
+      "skin problem"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "lota pein",
+    "variants": [
+      "lots of pain"
+    ],
+    "english": [
+      "severe pain"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "lil pein",
+    "variants": [
+      "little pain"
+    ],
+    "english": [
+      "mild pain"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "bad pein",
+    "variants": [
+      "bad pain"
+    ],
+    "english": [
+      "severe pain"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "no slip",
+    "variants": [
+      "cannot sleep"
+    ],
+    "english": [
+      "cannot sleep"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "slipi olataim",
+    "variants": [
+      "sleepy all the time"
+    ],
+    "english": [
+      "sleepy all the time"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "hard fo wok",
+    "variants": [
+      "hard to walk"
+    ],
+    "english": [
+      "difficulty walking"
+    ],
+    "type": "symptom",
+    "category": "health"
+  },
+  {
+    "kriol": "hard fo stanap",
+    "variants": [
+      "hard to stand up"
+    ],
+    "english": [
+      "difficulty standing"
+    ],
+    "type": "symptom",
+    "category": "health"
+  }
+]

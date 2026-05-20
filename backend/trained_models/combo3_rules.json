@@ -1,0 +1,6 @@
+{
+  "rule_1": "breathing_difficulty == 1 -> severe",
+  "rule_2": "chest_pain == 1 and intensity == 3 -> severe",
+  "rule_3": "severe_weakness == 1 and worsening == 3 -> severe",
+  "rf_conf_threshold": 0.75
+}

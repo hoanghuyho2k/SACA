@@ -1,0 +1,241 @@
+{
+  "lr": {
+    "name": "Logistic Regression",
+    "accuracy": 0.8857142857142857,
+    "classification_report": {
+      "mild": {
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1-score": 0.8571428571428571,
+        "support": 9.0
+      },
+      "moderate": {
+        "precision": 0.8,
+        "recall": 0.7058823529411765,
+        "f1-score": 0.75,
+        "support": 17.0
+      },
+      "severe": {
+        "precision": 0.9534883720930233,
+        "recall": 0.9318181818181818,
+        "f1-score": 0.9425287356321839,
+        "support": 44.0
+      },
+      "accuracy": 0.8857142857142857,
+      "macro avg": {
+        "precision": 0.8344961240310078,
+        "recall": 0.8792335115864528,
+        "f1-score": 0.8498905309250137,
+        "support": 70.0
+      },
+      "weighted avg": {
+        "precision": 0.8900498338870433,
+        "recall": 0.8857142857142857,
+        "f1-score": 0.8847935726014544,
+        "support": 70.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        9,
+        0,
+        0
+      ],
+      [
+        3,
+        12,
+        2
+      ],
+      [
+        0,
+        3,
+        41
+      ]
+    ]
+  },
+  "rf": {
+    "name": "Random Forest",
+    "accuracy": 0.8714285714285714,
+    "classification_report": {
+      "mild": {
+        "precision": 0.7777777777777778,
+        "recall": 0.7777777777777778,
+        "f1-score": 0.7777777777777778,
+        "support": 9.0
+      },
+      "moderate": {
+        "precision": 0.75,
+        "recall": 0.7058823529411765,
+        "f1-score": 0.7272727272727273,
+        "support": 17.0
+      },
+      "severe": {
+        "precision": 0.9333333333333333,
+        "recall": 0.9545454545454546,
+        "f1-score": 0.9438202247191011,
+        "support": 44.0
+      },
+      "accuracy": 0.8714285714285714,
+      "macro avg": {
+        "precision": 0.8203703703703704,
+        "recall": 0.8127351950881363,
+        "f1-score": 0.8162902432565354,
+        "support": 70.0
+      },
+      "weighted avg": {
+        "precision": 0.8688095238095238,
+        "recall": 0.8714285714285714,
+        "f1-score": 0.8698818035896687,
+        "support": 70.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        7,
+        2,
+        0
+      ],
+      [
+        2,
+        12,
+        3
+      ],
+      [
+        0,
+        2,
+        42
+      ]
+    ]
+  },
+  "svm": {
+    "name": "SVM",
+    "accuracy": 0.8571428571428571,
+    "classification_report": {
+      "mild": {
+        "precision": 0.8,
+        "recall": 0.8888888888888888,
+        "f1-score": 0.8421052631578947,
+        "support": 9.0
+      },
+      "moderate": {
+        "precision": 0.6521739130434783,
+        "recall": 0.8823529411764706,
+        "f1-score": 0.75,
+        "support": 17.0
+      },
+      "severe": {
+        "precision": 1.0,
+        "recall": 0.8409090909090909,
+        "f1-score": 0.9135802469135802,
+        "support": 44.0
+      },
+      "accuracy": 0.8571428571428571,
+      "macro avg": {
+        "precision": 0.8173913043478261,
+        "recall": 0.87071697365815,
+        "f1-score": 0.8352285033571584,
+        "support": 70.0
+      },
+      "weighted avg": {
+        "precision": 0.8898136645962733,
+        "recall": 0.8571428571428571,
+        "f1-score": 0.8646639747516941,
+        "support": 70.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        8,
+        1,
+        0
+      ],
+      [
+        2,
+        15,
+        0
+      ],
+      [
+        0,
+        7,
+        37
+      ]
+    ]
+  },
+  "hybrid": {
+    "name": "Hybrid",
+    "description": "Rule-based emergency detection + Random Forest primary + SVM fallback",
+    "accuracy": 0.8714285714285714,
+    "classification_report": {
+      "mild": {
+        "precision": 0.8888888888888888,
+        "recall": 0.8888888888888888,
+        "f1-score": 0.8888888888888888,
+        "support": 9.0
+      },
+      "moderate": {
+        "precision": 0.7,
+        "recall": 0.8235294117647058,
+        "f1-score": 0.7567567567567568,
+        "support": 17.0
+      },
+      "severe": {
+        "precision": 0.9512195121951219,
+        "recall": 0.8863636363636364,
+        "f1-score": 0.9176470588235294,
+        "support": 44.0
+      },
+      "accuracy": 0.8714285714285714,
+      "macro avg": {
+        "precision": 0.8467028003613368,
+        "recall": 0.8662606456724103,
+        "f1-score": 0.854430901489725,
+        "support": 70.0
+      },
+      "weighted avg": {
+        "precision": 0.8821951219512195,
+        "recall": 0.8714285714285714,
+        "f1-score": 0.8748762207585736,
+        "support": 70.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        8,
+        1,
+        0
+      ],
+      [
+        1,
+        14,
+        2
+      ],
+      [
+        0,
+        5,
+        39
+      ]
+    ],
+    "decision_breakdown": {
+      "random_forest_high_conf": 30,
+      "rf_svm_agree": 15,
+      "rule_based_chest_pain": 8,
+      "svm_fallback_low_conf": 8,
+      "rule_based_breathing": 4,
+      "disagreement_rf_default": 2,
+      "rule_based_dehydration": 1,
+      "disagreement_moderate_bias": 1,
+      "disagreement_safety_override": 1
+    },
+    "rf_conf_threshold_low": 0.55,
+    "rf_conf_threshold_high": 0.8,
+    "rules": [
+      "breathing_difficulty == 1 and intensity >= 2 -> severe",
+      "chest_pain == 1 and intensity == 3 and pain_score >= 8 -> severe",
+      "eat_drink_status == 2 and vomiting_level >= 1 and diarrhoea_level >= 1 -> severe",
+      "emergency_signal >= 2 during RF/SVM disagreement -> severe",
+      "moderate_signal >= 4 and emergency_signal == 0 during disagreement -> moderate"
+    ],
+    "primary_model": "model_rf.joblib",
+    "fallback_model": "model_svm.joblib"
+  }
+}
