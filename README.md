@@ -1,194 +1,429 @@
+# SACA – Smart Adaptive Clinical Assistant
 
-# 🩺 Adaptive Clinical Assistant (SACA)
+SACA (Smart Adaptive Clinical Assistant) is an AI-powered multilingual triage and symptom assessment system designed to support healthcare accessibility for remote Indigenous communities in Australia.
 
-AI-Powered Medical Triage System for Remote Indigenous Communities
+The project integrates:
 
-## 📌 Project Overview
+- Machine Learning (ML)
+- Natural Language Processing (NLP)
+- Voice-to-Text (Speech Recognition)
+- Flutter Frontend
+- FastAPI Backend
+- Kriol Language Support
 
-The Adaptive Clinical Assistant (SACA) is an intelligent healthcare support system designed to assist remote Indigenous communities in Australia with early medical triage.
+SACA allows users to describe symptoms through:
+- Text input
+- Voice input
+- Guided questionnaire flow
 
-The system leverages Natural Language Processing (NLP) and Machine Learning (ML) to analyse patient-reported symptoms (via text or voice) and classify the severity of health conditions into:
+The system predicts:
+- Severity level (Mild / Moderate / Severe)
+- Ranked possible symptoms
+- Healthcare recommendations
 
-🟢 Mild
-🟡 Moderate
-🔴 Severe
+---
 
-The solution aims to improve accessibility, early diagnosis, and healthcare decision-making in remote areas with limited medical resources.
+# Project Objectives
 
-## 🎯 Objectives
+The project aims to:
 
-Develop an AI-powered triage system for remote healthcare support
-Enable multilingual voice and text input, including Indigenous languages (e.g., Kriol)
-Apply machine learning algorithms for symptom identification and severity classification
-Build cross-platform applications for:
-💻 Windows
-📱 Android
-Provide real-time, user-friendly health assessment
+- Improve early symptom identification
+- Support healthcare triage in remote communities
+- Provide multilingual healthcare assistance
+- Integrate NLP with Machine Learning
+- Support low-literacy and voice-based interaction
+- Demonstrate AI-assisted healthcare screening
 
-## 🧠 Key Features
+---
 
-🗣️ Multilingual voice input (NLP-based)
-🔍 Symptom extraction and analysis
-🤖 AI-based triage classification (Mild / Moderate / Severe)
-📊 Multiple ML model comparison (3 algorithm combinations)
-⚡ Real-time assessment and feedback
-🧩 Simple UI for low-literacy users
-🌐 Designed for remote and low-resource environments
+# Technologies Used
 
-## 🏗️ System Architecture
+## Frontend
+- Flutter
+- Dart
+- Riverpod
+- Speech-to-Text
+- Flutter Localization
 
-```bash
-User Input (Voice/Text)
-        ↓
-Natural Language Processing (NLP)
-        ↓
-Symptom Extraction & Mapping
-        ↓
-Machine Learning Models
-        ↓
-Severity Classification
-        ↓
-User Feedback / Recommendation
-```
+## Backend
+- Python
+- FastAPI
+- Pandas
+- Scikit-learn
+- Joblib
+- Uvicorn
 
-## 🤖 Machine Learning Approach
+## Machine Learning
+- Logistic Regression (LR)
+- Random Forest (RF)
+- Support Vector Machine (SVM)
+- Hybrid ML + Rule-based System
 
-The system implements three combinations of algorithms to compare performance:
+---
 
-🔹 Model Set 1
-`TF-IDF + Logistic Regression`
-🔹 Model Set 2
-`Word Embeddings + Random Forest`
-🔹 Model Set 3
-`NLP + Deep Learning (LSTM / Neural Network)`
+# Project Structure
 
-Each model is evaluated using:
-
-Accuracy
-Precision
-Recall
-F1-score
-
-## 🗂️ Project Structure
-
-```bash
-saca-triage-system/
+```text
+SACA/
 │
-├── backend/          # FastAPI backend + ML model
-├── app/         # Android / Flutter / Web app
-├── models/           # Trained ML models (.pkl)
-├── data/             # Datasets (or links)
-├── docs/             # Reports & documentation
-├── README.md
-└── requirements.txt
+├── backend/
+│   ├── app.py
+│   ├── prepare_triage_dataset.py
+│   ├── train_triage_models.py
+│   ├── test_cases_evaluation.py
+│   ├── trained_models/
+│   ├── data/
+│   │   ├── raw/
+│   │   └── processed/
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── lib/
+│   ├── assets/
+│   ├── android/
+│   └── pubspec.yaml
+│
+└── README.md
 ```
 
-## ⚙️ Technologies Used
+---
 
-### Backend
+# Key Features
 
-Python
-FastAPI
-Scikit-learn
-Pandas
-Joblib
+## NLP Symptom Detection
 
-### Frontend
+The backend uses NLP and medical concept mapping to:
+- Detect symptoms from free-text input
+- Recognise Kriol and English symptom phrases
+- Extract symptom patterns
+- Identify emergency-related symptoms
 
-Flutter / Android / Window
-
-### AI & NLP
-
-Natural Language Processing (NLP)
-Machine Learning (ML)
-
-### Tools
-
-Git & GitHub
-Docker (optional)
-
-## 📊 Dataset
-
-The system is trained using publicly available datasets, including:
-
-Disease-Symptom datasets (Kaggle)
-Patient profile datasets
-Custom symptom mapping datasets
-
-## 🚀 Getting Started
-
-### Clone the repository
-
-```bash
-git clone https://github.com/hoanghuyho2k/saca-project.git
-cd saca-project
+Example:
+```text
+"I have fever and cough"
+→ fever
+→ cough
+→ respiratory infection
 ```
 
-### Setup Backend
+Kriol Example:
+```text
+"Mi garram bodi hot en kof"
+→ bodi hot (fever)
+→ kof (cough)
+```
+
+---
+
+## Voice Recognition
+
+The frontend integrates speech-to-text functionality:
+- Chrome voice recognition support
+- Android support (requires Google Speech Services)
+- Real-time voice transcription
+- Automatic questionnaire population
+
+---
+
+## Hybrid ML Prediction System
+
+The project uses a hybrid prediction architecture:
+
+```text
+Rule-based emergency detection
+        ↓
+Random Forest prediction
+        ↓
+SVM fallback for uncertain predictions
+```
+
+### Why Hybrid?
+- Improves safety for emergency detection
+- Handles uncertain predictions better
+- Provides better moderate/severe classification balance
+
+---
+
+# Machine Learning Models
+
+## Logistic Regression (LR)
+- Fast and interpretable
+- Strong overall baseline accuracy
+- Good for linear decision boundaries
+
+## Random Forest (RF)
+- Handles complex symptom interactions
+- Strong robustness
+- Used as primary hybrid model
+
+## Support Vector Machine (SVM)
+- Effective for uncertain classifications
+- Used as fallback model in hybrid system
+
+---
+
+# Severity Levels
+
+The system predicts:
+
+| Severity | Meaning |
+|---|---|
+| Mild | Low-risk symptoms |
+| Moderate | Medical review recommended |
+| Severe | Urgent medical attention required |
+
+---
+
+# Ranked Symptom Prediction
+
+The backend returns:
+- Top 3 ranked symptoms
+- Confidence percentages
+- Symptom source tracking
+
+Example:
+```json
+[
+  {
+    "symptom": "fever",
+    "confidence": 0.82
+  },
+  {
+    "symptom": "cough",
+    "confidence": 0.82
+  },
+  {
+    "symptom": "respiratory infection",
+    "confidence": 0.77
+  }
+]
+```
+
+---
+
+# Kriol Language Support
+
+The system supports:
+- Kriol symptom detection
+- Kriol UI translations
+- Kriol recommendation output
+- Kriol symptom ranking output
+
+Example:
+```text
+English: fever
+Kriol: bodi hot
+```
+
+---
+
+# Backend API
+
+## Start Backend
 
 ```bash
 cd backend
+
 python3 -m venv venv
 source venv/bin/activate
+
 pip install -r requirements.txt
-```
 
-### Run the server:
-
-```bash
 uvicorn app:app --reload
 ```
 
-Open API docs:
-`http://127.0.0.1:8000/docs`
+Backend URL:
+```text
+http://localhost:8000
+```
 
-### Run Frontend
+---
+
+# Frontend Setup
+
+## Install Flutter Packages
 
 ```bash
 cd frontend
+
 flutter pub get
+```
+
+## Run Frontend
+
+### Chrome
+```bash
+flutter run -d chrome
+```
+
+### Android
+```bash
 flutter run
 ```
 
-## 👥 Team Members
+---
 
-Gaurav Sharma (Frontend Developer & NLP)
-Courtenay Price (Frontend Developer & Researcher)
-Zhihui Guo (NLP & Frontend Design)
-Huy Ho (Backend Developer)
+# API Endpoints
 
-## 📌 Use Case
+## 1. Start Assessment
 
-A user in a remote Indigenous community can:
+```http
+POST /start_assessment
+```
 
-1. Speak or type symptoms
-2. System processes input using NLP
-3. ML model predicts severity
-4. User receives guidance:
-- Stay home
-- Visit clinic
-- Emergency attention
+Used for:
+- Initial symptom extraction
+- NLP preprocessing
 
-## ⚠️ Limitations
+---
 
-Not a replacement for professional medical diagnosis
-Accuracy depends on dataset quality
-Limited support for some Indigenous languages
+## 2. Final Assessment
 
-## 🔮 Future Improvements
+```http
+POST /final_assessment
+```
 
-Integration with wearable health devices
-More Indigenous language support
-Offline functionality
-Cloud-based deployment
-Real-time doctor connection
+Returns:
+- Severity prediction
+- Ranked symptoms
+- Recommendation
+- ML confidence
 
-## 📄 License
+---
 
-This project is developed for academic purposes at Swinburne University.
+# Example API Request
 
-## 🙌 Acknowledgements
+```json
+{
+  "language": "english",
+  "input_mode": "text",
+  "symptom_text": "fever cough",
+  "location": "chest",
+  "problem_text": "I have fever and cough",
+  "duration_days_group": 2,
+  "pain_score": 4,
+  "medicine_taken": 0,
+  "medicine_type": "none",
+  "model_type": "hybrid"
+}
+```
 
-Swinburne University
-IoT Training Academy
-Public datasets from Kaggle
+---
+
+# Example API Response
+
+```json
+{
+  "severity": "mild",
+  "severity_code": "mild",
+  "possible_symptoms": [
+    {
+      "symptom": "fever",
+      "confidence": 0.82
+    },
+    {
+      "symptom": "cough",
+      "confidence": 0.82
+    },
+    {
+      "symptom": "respiratory infection",
+      "confidence": 0.77
+    }
+  ],
+  "recommendation": "Monitor symptoms, rest, and drink water."
+}
+```
+
+---
+
+# Dataset Processing
+
+## prepare_triage_dataset.py
+
+Responsible for:
+- Cleaning datasets
+- Feature engineering
+- Severity label generation
+- Combining medical datasets
+- Preparing final ML dataset
+
+Output:
+```text
+final_triage_dataset.csv
+```
+
+---
+
+# Model Training
+
+## train_triage_models.py
+
+Responsible for:
+- Training LR, RF, and SVM models
+- Model evaluation
+- Confusion matrix generation
+- Accuracy comparison charts
+- Hybrid system evaluation
+
+Generated outputs:
+- Trained `.joblib` models
+- Metrics summary
+- Confusion matrices
+- Accuracy comparison graphs
+
+---
+
+# Model Evaluation
+
+## test_cases_evaluation.py
+
+Responsible for:
+- Running realistic clinical test cases
+- Evaluating ML predictions
+- Comparing model performance
+- Testing hybrid model behaviour
+
+---
+
+# Research & Ethical Considerations
+
+This project was designed to support:
+- Indigenous healthcare accessibility
+- Remote healthcare assistance
+- Low-literacy interaction
+- Multilingual healthcare support
+
+The system is intended as:
+```text
+Decision-support assistance only
+```
+
+It is NOT a replacement for professional medical diagnosis.
+
+---
+
+# Future Improvements
+
+- More Indigenous language support
+- Image-based symptom detection
+- Wearable sensor integration
+- Cloud deployment
+- Real-world clinical dataset integration
+- Advanced LLM-based NLP support
+
+---
+
+# Authors
+
+Developed as part of Group 3 - COS70008:
+```text
+Adaptive Clinical Assistant for Remote Indigenous Communities
+```
+
+Swinburne University of Technology
+
+---
+
+# License
+
+This project is for academic and research purposes.
