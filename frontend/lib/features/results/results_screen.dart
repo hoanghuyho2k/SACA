@@ -25,15 +25,22 @@ class ResultsScreen extends ConsumerWidget {
     final loc = AppLocalizations.of(language);
     final session = ref.watch(triageSessionProvider);
 
-    final severity = session.severityLevel; // 'mild' | 'moderate' | 'severe'
-
+    final apiResult = session.apiResult;
+    final severityCode = apiResult?.severityCode ?? session.severityLevel;
+    final severityLabel = severityCode;
+    final recommendation = apiResult?.recommendation;
+    final symptomText = apiResult?.symptomText ?? session.problemDescription;
+    
+    final rankedSymptoms = [...?apiResult?.possibleSymptoms]
+      ..sort((a, b) => b.confidence.compareTo(a.confidence));
+    
     // Map severity to badge props
     final SeverityLevel level;
     final String title;
     final String subtitle;
     final String advice;
 
-    switch (severity) {
+    switch (severityCode) {
       case 'mild':
         level = SeverityLevel.mild;
         title = loc.t('result_mild_title');
@@ -59,6 +66,31 @@ class ResultsScreen extends ConsumerWidget {
         children: [
           // ── Severity banner ───────────────────────────────────
           SeverityBadge(level: level, title: title, subtitle: subtitle),
+
+          if (apiResult != null &&
+              rankedSymptoms.isNotEmpty) ...[
+
+            const SizedBox(height: 24),
+
+            _SectionTitle(
+              label: 'Ranked Symptoms',
+            ),
+
+            const SizedBox(height: 12),
+
+            _AnswerCard(
+              children: rankedSymptoms
+                  .take(3)
+                  .map((item) {
+                return _AnswerRow(
+                  label: item.symptom,
+
+                  value:
+                      '${(item.confidence * 100).round()}%',
+                );
+              }).toList(),
+            ),
+          ],
 
           // ── Scrollable content ────────────────────────────────
           Expanded(
@@ -102,29 +134,11 @@ class ResultsScreen extends ConsumerWidget {
                       .animate()
                       .fadeIn(delay: 300.ms, duration: 400.ms),
                   const SizedBox(height: 12),
-                  _AdviceList(
-                    items: [
-                      _AdviceItem(
-                        icon: Icons.home_outlined,
-                        label: 'Rest at home',
-                        description:
-                            'Avoid strenuous activity and get plenty of sleep.',
-                      ),
-                      _AdviceItem(
-                        icon: Icons.water_drop_outlined,
-                        label: 'Stay hydrated',
-                        description:
-                            'Drink plenty of water throughout the day.',
-                      ),
-                      _AdviceItem(
-                        icon: Icons.medication_rounded,
-                        label: 'Take paracetamol if needed',
-                        description: 'Use as directed for pain relief.',
-                      ),
-                      _AdviceItem(
-                        icon: Icons.health_and_safety,
-                        label: 'Monitor symptoms',
-                        description: 'If it gets worse, visit the clinic.',
+                  _AnswerCard(
+                    children: [
+                      _AnswerRow(
+                        label: 'Recommendation',
+                        value: recommendation ?? advice,
                       ),
                     ],
                   )

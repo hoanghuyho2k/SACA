@@ -87,6 +87,22 @@ with open(DATA_DIR / "duration_worsening_map.json", "r", encoding="utf-8") as f:
 with open(DATA_DIR / "emergency_phrases.json", "r", encoding="utf-8") as f:
     EMERGENCY_PHRASES = json.load(f)
 
+with open(DATA_DIR / "kriol_output_map.json", "r", encoding="utf-8") as f:
+    KRIOL_OUTPUT_MAP = json.load(f)
+
+def translate_output_to_kriol(category: str, text: str) -> str:
+    return KRIOL_OUTPUT_MAP.get(category, {}).get(text, text)
+
+
+def translate_possible_symptoms_to_kriol(possible_symptoms):
+    return [
+        {
+            **item,
+            "symptom": translate_output_to_kriol("symptoms", item["symptom"])
+        }
+        for item in possible_symptoms
+    ]
+
 RECOMMENDATIONS = {
     "mild": "Monitor symptoms, rest, and drink water. Seek help if symptoms get worse.",
     "moderate": "Visit a clinic or speak to a health worker soon.",
@@ -104,16 +120,18 @@ class StartAssessmentInput(BaseModel):
     selected_basic_symptoms: list[str] = []
 
 class FinalAssessmentInput(BaseModel):
-    language: str = "english"
-    input_mode: str = "text"
+    language: str
+    input_mode: str
 
     symptom_text: str = ""
     location: str = ""
+
     selected_basic_symptoms: list[str] = []
 
     problem_text: str = ""
-    duration_days_group: int
-    pain_score: int
+
+    duration_days_group: int = 0
+    pain_score: int = 0
 
     medicine_taken: int = 0
     medicine_type: str = "none"
@@ -121,25 +139,9 @@ class FinalAssessmentInput(BaseModel):
 
     additional_pain_areas: int = 0
     additional_pain_location: str = ""
+
     additional_text: str = ""
 
-    intensity: int = 1
-    worsening: int = 1
-    breathing_difficulty: int = 0
-    chest_pain: int = 0
-    severe_weakness: int = 0
-    fever_flag: int = 0
-    cough_flag: int = 0
-    vomiting_level: int = 0
-    diarrhoea_level: int = 0
-    eat_drink_status: int = 0
-
-    age_group: str = "adult"
-    gender: str = "unknown"
-    bp_level: str = "normal"
-    cholesterol_level: str = "normal"
-
-    weight_score: int = 3
     model_type: str = "hybrid"
 
 def normalize_text(text: str) -> str:
@@ -337,19 +339,25 @@ def generate_followup_questions(location: str):
     ]
 
 def emergency_rule_check(features: dict):
-    if features.get("breathing_difficulty", 0) == 1:
+    if (
+        features.get("breathing_difficulty", 0) == 1
+        and features.get("intensity", 0) == 3
+        and features.get("pain_score", 0) >= 8
+    ):
         return "severe"
 
-    if features.get("chest_pain", 0) == 1 and features.get("intensity", 0) == 3:
+    if (
+        features.get("chest_pain", 0) == 1
+        and features.get("intensity", 0) == 3
+        and features.get("pain_score", 0) >= 8
+    ):
         return "severe"
 
-    if features.get("severe_weakness", 0) == 1 and features.get("worsening", 0) == 3:
-        return "severe"
-
-    if features.get("pain_score", 0) >= 8 and features.get("worsening", 0) >= 2:
-        return "severe"
-
-    if features.get("additional_pain_areas", 0) >= 2 and features.get("pain_score", 0) >= 7:
+    if (
+        features.get("eat_drink_status", 0) == 2
+        and features.get("vomiting_level", 0) >= 1
+        and features.get("diarrhoea_level", 0) >= 1
+    ):
         return "severe"
 
     return None
@@ -464,7 +472,10 @@ def build_features_from_frontend_input(input_data: FinalAssessmentInput):
 
     chest_pain = int(
         "chest pain" in all_symptoms or
-        location == "chest"
+        "chest pain" in combined_text or
+        "chest hurts" in combined_text or
+        "pain in chest" in combined_text or
+        "chest tight" in combined_text
     )
 
     severe_weakness = int(
@@ -564,7 +575,7 @@ def build_features_from_frontend_input(input_data: FinalAssessmentInput):
 def build_ranked_possible_symptoms(detected_symptoms, features, severity_probs):
     scores = {}
 
-    def add(symptom, base_score, source):
+    def add(symptom, score, source):
         symptom = symptom.strip().lower()
         if not symptom:
             return
@@ -572,69 +583,154 @@ def build_ranked_possible_symptoms(detected_symptoms, features, severity_probs):
         if symptom not in scores:
             scores[symptom] = {
                 "symptom": symptom,
-                "score": 0.0,
+                "confidence": 0.0,
                 "sources": set()
             }
 
-        scores[symptom]["score"] += base_score
+        scores[symptom]["confidence"] = max(
+            scores[symptom]["confidence"],
+            min(score, 0.99)
+        )
         scores[symptom]["sources"].add(source)
 
     moderate_prob = severity_probs.get("moderate", 0.0)
     severe_prob = severity_probs.get("severe", 0.0)
 
-    # 1. NLP detected symptoms
+    # 1. Direct NLP symptoms first
     for symptom in detected_symptoms:
-        add(symptom, 0.55 + max(moderate_prob, severe_prob) * 0.20, "nlp_ml_weighted")
+        add(
+            symptom,
+            0.75 + max(moderate_prob, severe_prob) * 0.10,
+            "nlp_detected"
+        )
 
-    # 2. Location-based symptom inference
+    # 2. Respiratory symptom pattern
+    if features.get("cough_flag", 0) == 1:
+        add("cough", 0.82, "nlp_feature")
+
+    if features.get("fever_flag", 0) > 0:
+        add("fever", 0.82, "nlp_feature")
+
+    if (
+        features.get("cough_flag", 0) == 1
+        and features.get("fever_flag", 0) > 0
+    ):
+        add(
+            "respiratory infection",
+            0.72 + moderate_prob * 0.15,
+            "symptom_pattern"
+        )
+
+    if features.get("breathing_difficulty", 0) == 1:
+        add(
+            "breathing difficulty",
+            0.90 + severe_prob * 0.05,
+            "emergency_symptom"
+        )
+
+    if features.get("chest_pain", 0) == 1:
+        add(
+            "chest pain",
+            0.90 + severe_prob * 0.05,
+            "emergency_symptom"
+        )
+
+    # 3. Gastro symptom pattern
+    if features.get("location", "") in ["stomach", "abdomen"]:
+        add("stomach pain", 0.78, "location_symptom")
+
+    if features.get("vomiting_level", 0) >= 1:
+        add("vomiting", 0.84, "nlp_feature")
+
+    if features.get("diarrhoea_level", 0) >= 1:
+        add("diarrhoea", 0.84, "nlp_feature")
+
+    if (
+        features.get("vomiting_level", 0) >= 1
+        or features.get("diarrhoea_level", 0) >= 1
+    ):
+        add(
+            "gastrointestinal illness",
+            0.70 + moderate_prob * 0.15,
+            "symptom_pattern"
+        )
+
+    if (
+        features.get("eat_drink_status", 0) >= 1
+        and (
+            features.get("vomiting_level", 0) >= 1
+            or features.get("diarrhoea_level", 0) >= 1
+        )
+    ):
+        add(
+            "dehydration risk",
+            0.72 + severe_prob * 0.15,
+            "risk_symptom"
+        )
+
+    # 4. General symptom pattern
+    if features.get("severe_weakness", 0) == 1:
+        add("weakness", 0.80, "nlp_feature")
+
+    if features.get("location", "") == "head":
+        add("headache", 0.72, "location_symptom")
+
+    ranked = list(scores.values())
+
+    for item in ranked:
+        item["confidence"] = round(item["confidence"], 2)
+        item["sources"] = sorted(list(item["sources"]))
+
+    # Ensure minimum 3 ranked symptoms
+    existing_names = {
+        item["symptom"].lower()
+        for item in ranked
+    }
+
+    fallback_candidates = []
+
     location = features.get("location", "")
 
-    if location in ["stomach", "abdomen"]:
-        add("stomach pain", 0.55 + moderate_prob * 0.20, "location_ml_weighted")
-        if features.get("vomiting_level", 0) > 0 or features.get("diarrhoea_level", 0) > 0:
-            add("gastrointestinal illness", 0.60 + moderate_prob * 0.25, "ml_symptom_pattern")
-        if features.get("eat_drink_status", 0) == 2:
-            add("dehydration risk", 0.70 + severe_prob * 0.25, "ml_symptom_pattern")
-
     if location == "chest":
-        add("chest discomfort", 0.50 + moderate_prob * 0.15, "location_ml_weighted")
-        if features.get("cough_flag", 0) == 1:
-            add("respiratory infection", 0.55 + moderate_prob * 0.25, "ml_symptom_pattern")
-        if features.get("breathing_difficulty", 0) == 1:
-            add("breathing difficulty", 0.85 + severe_prob * 0.15, "ml_symptom_pattern")
-        if features.get("chest_pain", 0) == 1:
-            add("chest pain", 0.80 + severe_prob * 0.20, "ml_symptom_pattern")
+        fallback_candidates.extend([
+            ("respiratory infection", 0.65),
+            ("cough", 0.62),
+            ("chest pain", 0.60),
+        ])
 
-    if location in ["head", "neck"]:
-        add("headache or dizziness", 0.50 + moderate_prob * 0.20, "location_ml_weighted")
+    elif location in ["stomach", "abdomen"]:
+        fallback_candidates.extend([
+            ("stomach pain", 0.65),
+            ("gastrointestinal illness", 0.62),
+            ("vomiting", 0.60),
+            ("diarrhoea", 0.60),
+        ])
 
-    if location in ["whole body", "other"]:
-        if features.get("fever_flag", 0) > 0:
-            add("fever", 0.60 + moderate_prob * 0.25, "followup_ml_weighted")
-        if features.get("severe_weakness", 0) == 1:
-            add("weakness or fatigue", 0.55 + max(moderate_prob, severe_prob) * 0.25, "followup_ml_weighted")
+    elif location == "head":
+        fallback_candidates.extend([
+            ("headache", 0.65),
+            ("weakness", 0.60),
+        ])
 
-    # 3. Follow-up answer inference
-    if features.get("pain_score", 0) >= 7:
-        add("high pain level", 0.65 + severe_prob * 0.25, "pain_score_ml_weighted")
-    elif 4 <= features.get("pain_score", 0) <= 6:
-        add("moderate pain level", 0.55 + moderate_prob * 0.25, "pain_score_ml_weighted")
+    else:
+        fallback_candidates.extend([
+            ("weakness", 0.55),
+        ])
 
-    if features.get("additional_pain_areas", 0) >= 1:
-        add("pain in another body area", 0.45 + moderate_prob * 0.20, "followup_ml_weighted")
+    for symptom_name, confidence in fallback_candidates:
 
-    if features.get("medicine_taken", 0) == 1 and features.get("pain_score", 0) >= 6:
-        add("symptoms continuing after medicine", 0.50 + max(moderate_prob, severe_prob) * 0.25, "medicine_ml_weighted")
+        if len(ranked) >= 3:
+            break
 
-    # 4. Convert scores to ranked top 3
-    ranked = []
-    for item in scores.values():
-        confidence = min(item["score"], 0.99)
-        ranked.append({
-            "symptom": item["symptom"],
-            "confidence": round(confidence, 2),
-            "sources": sorted(list(item["sources"]))
-        })
+        if symptom_name.lower() not in existing_names:
+
+            ranked.append({
+                "symptom": symptom_name,
+                "confidence": round(confidence, 2),
+                "sources": ["backend_fallback"]
+            })
+
+            existing_names.add(symptom_name.lower())
 
     ranked.sort(key=lambda x: x["confidence"], reverse=True)
 
@@ -713,14 +809,26 @@ def start_assessment(input_data: StartAssessmentInput):
 
 @app.post("/final_assessment")
 def final_assessment(input_data: FinalAssessmentInput):
+
     model_type = input_data.model_type.lower().strip()
+
     if model_type not in VALID_MODELS:
         model_type = "rf"
 
-    features, detected_symptoms, combined_final_text = build_features_from_frontend_input(input_data)
+    (
+        features,
+        detected_symptoms,
+        combined_final_text
+    ) = build_features_from_frontend_input(input_data)
 
     input_df = pd.DataFrame([features])
-    severity, decision_type, model_confidence, severity_probabilities = predict_with_model(
+
+    (
+        severity,
+        decision_type,
+        model_confidence,
+        severity_probabilities
+    ) = predict_with_model(
         model_type,
         input_df,
         features
@@ -732,20 +840,70 @@ def final_assessment(input_data: FinalAssessmentInput):
         severity_probabilities
     )
 
-    recommendation = RECOMMENDATIONS.get(severity, "More information is needed.")
+    recommendation = RECOMMENDATIONS.get(
+        severity,
+        "More information is needed."
+    )
+
+    severity_label = severity
+
+    # Translate backend outputs to Kriol
+    if input_data.language.lower() == "kriol":
+
+        severity_label = translate_output_to_kriol(
+            "severity",
+            severity
+        )
+
+        recommendation = translate_output_to_kriol(
+            "recommendations",
+            recommendation
+        )
+
+        possible_symptoms = (
+            translate_possible_symptoms_to_kriol(
+                possible_symptoms
+            )
+        )
 
     return {
         "selected_model": model_type,
+
         "symptom_text": combined_final_text,
+
         "possible_symptoms": possible_symptoms,
+
         "features_used": features,
-        "severity": severity,
+
+        # translated display label
+        "severity": severity_label,
+
+        # original severity code
+        "severity_code": severity,
+
         "severity_probabilities": {
-            "mild": round(severity_probabilities.get("mild", 0.0), 4),
-            "moderate": round(severity_probabilities.get("moderate", 0.0), 4),
-            "severe": round(severity_probabilities.get("severe", 0.0), 4)
+            "mild": round(
+                severity_probabilities.get("mild", 0.0),
+                4
+            ),
+
+            "moderate": round(
+                severity_probabilities.get("moderate", 0.0),
+                4
+            ),
+
+            "severe": round(
+                severity_probabilities.get("severe", 0.0),
+                4
+            )
         },
+
         "recommendation": recommendation,
+
         "decision_type": decision_type,
-        "model_confidence": round(model_confidence, 4)
+
+        "model_confidence": round(
+            model_confidence,
+            4
+        )
     }

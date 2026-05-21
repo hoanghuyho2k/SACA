@@ -19,6 +19,16 @@ import '../../../l10n/app_localizations.dart';
 import '../../../providers/language_provider.dart';
 import '../../../providers/triage_session_provider.dart';
 import '../models/triage_session.dart';
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../services/saca_api_service.dart';
+import '../../questionnaire/models/user_response_data.dart';
+import '../../../providers/triage_session_provider.dart';
+import '../../../providers/language_provider.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:speech_to_text/speech_recognition_result.dart';
+import 'package:speech_to_text/speech_to_text.dart';
 
 class Q6AnythingElseScreen extends ConsumerStatefulWidget {
   const Q6AnythingElseScreen({super.key});
@@ -30,61 +40,138 @@ class Q6AnythingElseScreen extends ConsumerStatefulWidget {
 
 class _Q6AnythingElseScreenState extends ConsumerState<Q6AnythingElseScreen> {
   final TextEditingController _controller = TextEditingController();
+  final SpeechToText _speech = SpeechToText();
+  bool _speechEnabled = false;
   bool _isRecording = false;
   bool _isLoading = false;
 
   @override
   void initState() {
     super.initState();
-    final session = ref.read(triageSessionProvider);
-    _controller.text = session.additionalNotes;
+    _initSpeech();
+  }
+
+  Future<void> _initSpeech() async {
+    final status = await Permission.microphone.request();
+
+    if (status != PermissionStatus.granted) {
+      debugPrint('Microphone permission denied');
+      return;
+    }
+
+    final enabled = await _speech.initialize(
+      debugLogging: true,
+
+      onError: (error) {
+        debugPrint('Speech error: ${error.errorMsg}');
+
+        if (mounted) {
+          setState(() => _isRecording = false);
+        }
+      },
+
+      onStatus: (status) {
+        debugPrint('Speech status: $status');
+
+        if (status == SpeechToText.doneStatus && mounted) {
+          setState(() => _isRecording = false);
+        }
+      },
+    );
+
+    if (mounted) {
+      setState(() => _speechEnabled = enabled);
+    }
   }
 
   @override
   void dispose() {
+    _speech.stop();
     _controller.dispose();
     super.dispose();
   }
 
-  void _onSubmit() async {
+  Future<void> _onSubmit() async {
     setState(() => _isLoading = true);
 
     ref
         .read(triageSessionProvider.notifier)
         .setAdditionalNotes(_controller.text.trim());
-    String jsonString = jsonEncode(UserResponseData(
-            appLanguage: ref.read(languageProvider),
-            triageSession: ref.read(triageSessionProvider))
-        .toJson());
 
-    final dio = Dio();
+    final payload = UserResponseData(
+      appLanguage: ref.read(languageProvider),
+      triageSession: ref.read(triageSessionProvider),
+    ).toJson();
 
     try {
-      final response = await dio.post(
-        'http://localhost:8000/final_assessment',
-        data: jsonDecode(jsonString),
-        options: Options(
-          headers: {
-            'Content-Type': 'application/json',
-          },
+      final result = await SacaApiService().finalAssessment(payload);
+
+      ref.read(triageSessionProvider.notifier).setApiResult(result);
+
+      if (!mounted) return;
+      context.go('/results');
+    } catch (e) {
+      debugPrint('Final assessment API error: $e');
+
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Unable to connect to SACA backend. Please try again.'),
         ),
       );
-
-      print('Response: ${response.data}');
-      // context.go(RouteConstants.results);
-    } on DioException catch (e) {
-      print('Error: ${e.response?.data ?? e.message}');
-      setState(() => _isLoading = false);
+    } finally {
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
     }
   }
 
-  void _toggleRecording() {
-    setState(() => _isRecording = !_isRecording);
-    if (!_isRecording) {
-      _controller.text = 'No, that is all.';
+  Future<void> _toggleRecording() async {
+    if (!_speechEnabled) return;
+
+    if (_isRecording) {
+      await _speech.stop();
+
+      setState(() => _isRecording = false);
+
       ref
           .read(triageSessionProvider.notifier)
-          .setAdditionalNotes(_controller.text);
+          .setAdditionalNotes(_controller.text.trim());
+
+    } else {
+      setState(() => _isRecording = true);
+
+      await _speech.listen(
+        onResult: _onSpeechResult,
+        localeId: 'en_US',
+        listenFor: const Duration(seconds: 30),
+        pauseFor: const Duration(seconds: 8),
+        partialResults: true,
+        cancelOnError: false,
+        listenOptions: SpeechListenOptions(
+          autoPunctuation: false,
+          enableHapticFeedback: false,
+        ),
+      );
+    }
+  }
+
+  void _onSpeechResult(SpeechRecognitionResult result) {
+
+    setState(() {
+      _controller.value = TextEditingValue(
+        text: result.recognizedWords,
+
+        selection: TextSelection.collapsed(
+          offset: result.recognizedWords.length,
+        ),
+      );
+    });
+
+    if (result.finalResult) {
+      ref
+          .read(triageSessionProvider.notifier)
+          .setAdditionalNotes(_controller.text.trim());
     }
   }
 

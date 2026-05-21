@@ -36,6 +36,41 @@ class _Q3PainScaleScreenState extends ConsumerState<Q3PainScaleScreen> {
   final SpeechToText _speech = SpeechToText();
   bool _speechEnabled = false;
 
+  int? _extractPainScoreFromSpeech(String text) {
+    final lower = text.toLowerCase().trim();
+
+    final wordMap = {
+      'one': 1,
+      'two': 2,
+      'three': 3,
+      'four': 4,
+      'five': 5,
+      'six': 6,
+      'seven': 7,
+      'eight': 8,
+      'nine': 9,
+      'ten': 10,
+    };
+
+    final digitMatches = RegExp(r'\b(10|[1-9])\b')
+        .allMatches(lower)
+        .map((m) => int.tryParse(m.group(0)!))
+        .whereType<int>()
+        .toList();
+
+    if (digitMatches.isNotEmpty) {
+      return digitMatches.last.clamp(1, 10);
+    }
+
+    for (final entry in wordMap.entries) {
+      if (RegExp('\\b${entry.key}\\b').hasMatch(lower)) {
+        return entry.value;
+      }
+    }
+
+    return null;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -99,6 +134,7 @@ class _Q3PainScaleScreenState extends ConsumerState<Q3PainScaleScreen> {
       await _speech.cancel();
       await _speech.listen(
         onResult: _onSpeechResult,
+        localeId: 'en_US',
         listenFor: const Duration(seconds: 30),
         pauseFor: const Duration(seconds: 8),
         partialResults: true,
@@ -113,19 +149,30 @@ class _Q3PainScaleScreenState extends ConsumerState<Q3PainScaleScreen> {
 
   void _onSpeechResult(SpeechRecognitionResult result) {
     debugPrint(
-        'STT result: "${result.recognizedWords}" final=${result.finalResult}');
+      'STT result: "${result.recognizedWords}" final=${result.finalResult}',
+    );
+
+    final recognizedText = result.recognizedWords.trim();
+    final score = _extractPainScoreFromSpeech(recognizedText);
+
     setState(() {
       _controller.value = TextEditingValue(
-        text: result.recognizedWords,
+        text: recognizedText,
         selection: TextSelection.collapsed(
-          offset: result.recognizedWords.length,
+          offset: recognizedText.length,
         ),
       );
+
+      if (score != null) {
+        _selectedScore = score;
+        _controller.text = score.toString();
+        _controller.selection = TextSelection.collapsed(
+          offset: _controller.text.length,
+        );
+      }
     });
-    if (result.finalResult) {
-      final lastWord = _controller.text.trim().split(' ').last;
-      final score = int.tryParse(lastWord) ?? 0;
-      setState(() => _selectedScore = score);
+
+    if (score != null) {
       ref.read(triageSessionProvider.notifier).setPainScore(score);
     }
   }

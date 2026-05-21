@@ -1,5 +1,7 @@
 // FILE: lib/features/questionnaire/models/triage_session.dart
 
+import '../../results/models/triage_api_result.dart';
+
 /// The input mode chosen on the home screen.
 enum InputMode { voice, text, picture }
 
@@ -16,6 +18,7 @@ class TriageSession {
     this.hasOtherPain,
     this.selectedBodyParts = const [],
     this.additionalNotes = '',
+    this.apiResult,
   });
 
   final InputMode inputMode;
@@ -27,6 +30,7 @@ class TriageSession {
   final bool? hasOtherPain;
   final List<String> selectedBodyParts;
   final String additionalNotes;
+  final TriageApiResult? apiResult;
 
   /// Returns a copy with the given fields replaced.
   TriageSession copyWith({
@@ -39,6 +43,7 @@ class TriageSession {
     bool? hasOtherPain,
     List<String>? selectedBodyParts,
     String? additionalNotes,
+    TriageApiResult? apiResult,
   }) {
     return TriageSession(
       inputMode: inputMode ?? this.inputMode,
@@ -50,6 +55,7 @@ class TriageSession {
       hasOtherPain: hasOtherPain ?? this.hasOtherPain,
       selectedBodyParts: selectedBodyParts ?? this.selectedBodyParts,
       additionalNotes: additionalNotes ?? this.additionalNotes,
+      apiResult: apiResult ?? this.apiResult,
     );
   }
 

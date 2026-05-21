@@ -95,6 +95,7 @@ class _Q1ProblemScreenState extends ConsumerState<Q1ProblemScreen> {
       setState(() => _isRecording = true);
       await _speech.listen(
         onResult: _onSpeechResult,
+        localeId: 'en_US',
         listenFor: const Duration(seconds: 30),
         pauseFor: const Duration(seconds: 8),
         partialResults: true,

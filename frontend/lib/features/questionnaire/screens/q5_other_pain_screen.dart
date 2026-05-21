@@ -120,6 +120,7 @@ class _Q5OtherPainScreenState extends ConsumerState<Q5OtherPainScreen> {
       await _speech.cancel();
       await _speech.listen(
         onResult: _onSpeechResult,
+        localeId: 'en_US',
         listenFor: const Duration(seconds: 30),
         pauseFor: const Duration(seconds: 8),
         partialResults: true,

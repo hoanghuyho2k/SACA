@@ -35,24 +35,63 @@ class UserResponseData {
     }
   }
 
+  String inferMedicineType(String medicineName) {
+    final text = medicineName.toLowerCase();
+
+    if (text.isEmpty || text == 'no' || text == 'none') {
+      return 'none';
+    }
+
+    if (text.contains('panadol') ||
+        text.contains('paracetamol') ||
+        text.contains('ibuprofen') ||
+        text.contains('pain')) {
+      return 'painkiller';
+    }
+
+    if (text.contains('fever')) {
+      return 'fever_reducer';
+    }
+
+    if (text.contains('antibiotic') || text.contains('amoxicillin')) {
+      return 'antibiotic';
+    }
+
+    if (text.contains('bush') || text.contains('traditional')) {
+      return 'traditional_medicine';
+    }
+
+    return 'unknown';
+  }
+
   Map<String, dynamic> toJson() {
+    final selectedLocation = triageSession.selectedBodyParts.isNotEmpty
+        ? triageSession.selectedBodyParts.first
+        : '';
+
     return {
       'language': appLanguage == AppLanguage.english ? 'english' : 'kriol',
       'input_mode': getInputMode(),
+
       'symptom_text': triageSession.problemDescription,
-      'location': triageSession.selectedBodyParts.firstOrNull ?? '',
-      'selected_basic_symptoms':
-          triageSession.problemDescription.split(' ').toList(),
+      'location': selectedLocation,
+      'selected_basic_symptoms': <String>[],
+
       'problem_text': triageSession.problemDescription,
       'duration_days_group': getDurationDaysGroup(),
       'pain_score': triageSession.painScore,
+
       'medicine_taken': (triageSession.hasTakenMedicine ?? false) ? 1 : 0,
-      'medicine_type': "none",
+      'medicine_type': (triageSession.hasTakenMedicine ?? false)
+          ? inferMedicineType(triageSession.medicineName)
+          : 'none',
       'medicine_text': triageSession.medicineName,
+
       'additional_pain_areas': (triageSession.hasOtherPain ?? false) ? 1 : 0,
-      "additional_pain_location": "",
+      'additional_pain_location': selectedLocation,
       'additional_text': triageSession.additionalNotes,
-      'model_type': "hybrid",
+
+      'model_type': 'hybrid',
     };
   }
 }

@@ -119,6 +119,7 @@ class _Q4MedicineScreenState extends ConsumerState<Q4MedicineScreen> {
       await _speech.cancel();
       await _speech.listen(
         onResult: _onSpeechResult,
+        localeId: 'en_US',
         listenFor: const Duration(seconds: 30),
         pauseFor: const Duration(seconds: 8),
         partialResults: true,

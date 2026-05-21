@@ -1,0 +1,27 @@
+{
+  "severity": {
+    "mild": "laisik nogat big trabul",
+    "moderate": "midil trabul",
+    "severe": "bik trabul"
+  },
+  "symptoms": {
+    "fever": "bodi hot",
+    "cough": "kof",
+    "respiratory infection": "siknis la lang",
+    "breathing difficulty": "had fo briit",
+    "chest pain": "chest pein",
+    "stomach pain": "beli pein",
+    "vomiting": "spiw",
+    "diarrhoea": "ranbeli",
+    "gastrointestinal illness": "beli siknis",
+    "dehydration risk": "bodi no gat inaf woda",
+    "weakness": "wik",
+    "headache": "hed pein"
+  },
+  "recommendations": {
+    "Monitor symptoms, rest, and drink water. Seek help if symptoms get worse.": "Lukluk la siknis, res, en dringk woda. Go luk dokta if im garra wors.",
+    "Visit a clinic or speak to a health worker soon.": "Go lang klinik o tok la helt woka kwikwan.",
+    "Seek urgent medical help immediately.": "Go kisim helt help kwiktaim nau.",
+    "More information is needed.": "Moa infomeshin im nidid."
+  }
+}

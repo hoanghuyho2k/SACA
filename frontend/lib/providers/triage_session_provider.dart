@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../features/questionnaire/models/triage_session.dart';
 
+import '../features/results/models/triage_api_result.dart';
+
 /// Notifier that manages the mutable triage session state throughout
 /// the questionnaire flow.
 class TriageSessionNotifier extends StateNotifier<TriageSession> {
@@ -54,6 +56,11 @@ class TriageSessionNotifier extends StateNotifier<TriageSession> {
   void reset() {
     state = const TriageSession();
   }
+
+  void setApiResult(TriageApiResult result) {
+    state = state.copyWith(apiResult: result);
+  }
+  
 }
 
 /// Global provider for the triage session.
