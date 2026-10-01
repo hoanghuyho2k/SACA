@@ -1,5 +1,18 @@
 # SACA – Smart Adaptive Clinical Assistant
 
+> **My role: Backend Developer**  
+> My primary contribution is the Python/FastAPI assessment backend and its integration with the Flutter client. I worked on symptom-processing endpoints, assessment logic, model integration, emergency-rule handling, data preparation and debugging across the frontend/backend boundary.
+
+## My Backend Contribution
+
+- Developed and integrated FastAPI assessment endpoints including `/start_assessment` and `/final_assessment`.
+- Implemented symptom and assessment data processing used by the triage workflow.
+- Integrated rule-based emergency handling with machine-learning assessment approaches.
+- Supported English/Kriol symptom mapping and structured assessment inputs.
+- Debugged API validation/server errors, CORS and frontend/backend communication issues.
+- Integrated backend responses with the Flutter assessment flow.
+
+
 SACA (Smart Adaptive Clinical Assistant) is an AI-powered multilingual triage and symptom assessment system designed to support healthcare accessibility for remote Indigenous communities in Australia.
 
 The project integrates:
