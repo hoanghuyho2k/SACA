@@ -571,6 +571,8 @@ class _SeverityTabs extends StatelessWidget {
         return label == 'Moderate';
       case SeverityLevel.severe:
         return label == 'Severe';
+      case SeverityLevel.unknown:
+        return false;
     }
   }
 }
