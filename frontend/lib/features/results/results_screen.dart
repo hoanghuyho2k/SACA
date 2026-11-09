@@ -53,11 +53,17 @@ class ResultsScreen extends ConsumerWidget {
         subtitle = loc.t('result_moderate_subtitle');
         advice = loc.t('advice_moderate');
         break;
-      default:
+      case 'severe':
         level = SeverityLevel.severe;
         title = loc.t('result_severe_title');
         subtitle = loc.t('result_severe_subtitle');
         advice = loc.t('advice_severe');
+        break;
+      default:
+        level = SeverityLevel.unknown;
+        title = loc.t('result_unknown_title');
+        subtitle = loc.t('result_unknown_subtitle');
+        advice = loc.t('advice_unknown');
     }
 
     return Scaffold(

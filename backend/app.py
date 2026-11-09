@@ -1,5 +1,8 @@
+import os
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 import json
 import re
@@ -10,6 +13,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data" / "processed"
 MODEL_DIR = Path(__file__).resolve().parent / "trained_models"
+WEB_DIR = BASE_DIR / "frontend" / "build" / "web"
 
 LR_MODEL = joblib.load(MODEL_DIR / "model_lr.joblib")
 RF_MODEL = joblib.load(MODEL_DIR / "model_rf.joblib")
@@ -24,12 +28,29 @@ RF_CONF_THRESHOLD_HIGH = HYBRID_CONFIG.get("rf_conf_threshold_high", 0.80)
 
 app = FastAPI()
 
+local_origins = [
+    "http://localhost:3000",
+    "http://localhost:5173",
+    "http://localhost:8000",
+    "http://localhost:8080",
+    "http://127.0.0.1:3000",
+    "http://127.0.0.1:5173",
+    "http://127.0.0.1:8000",
+    "http://127.0.0.1:8080",
+]
+cors_origins = [
+    origin.strip()
+    for origin in os.getenv("SACA_CORS_ORIGINS", ",".join(local_origins)).split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=cors_origins,
+    allow_origin_regex=r"^https?://(localhost|127[.]0[.]0[.]1)(:[0-9]+)?$",
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"],
 )
 
 # BASIC SYMPTOMS (GLOBAL CONSTANT)
@@ -736,8 +757,17 @@ def build_ranked_possible_symptoms(detected_symptoms, features, severity_probs):
 
     return ranked[:3]
 
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
+
 @app.get("/")
 def root():
+    web_index = WEB_DIR / "index.html"
+    if web_index.is_file():
+        return FileResponse(web_index)
+
     return {
         "message": "SACA Kriol API running",
         "available_models": ["lr", "rf", "svm", "hybrid"],
@@ -907,3 +937,25 @@ def final_assessment(input_data: FinalAssessmentInput):
             4
         )
     }
+
+
+@app.get("/{asset_path:path}", include_in_schema=False)
+def serve_web_app(asset_path: str):
+    """Serve Flutter web assets and support client-side routes."""
+    if not WEB_DIR.is_dir():
+        return {"detail": "Not Found"}
+
+    requested_file = (WEB_DIR / asset_path).resolve()
+    try:
+        requested_file.relative_to(WEB_DIR.resolve())
+    except ValueError:
+        return {"detail": "Not Found"}
+
+    if requested_file.is_file():
+        return FileResponse(requested_file)
+
+    web_index = WEB_DIR / "index.html"
+    if web_index.is_file():
+        return FileResponse(web_index)
+
+    return {"detail": "Not Found"}

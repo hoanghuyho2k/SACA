@@ -6,7 +6,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 
 /// Severity level used on the results screen.
-enum SeverityLevel { mild, moderate, severe }
+enum SeverityLevel { mild, moderate, severe, unknown }
 
 /// Full-width severity banner with rounded bottom corners.
 class SeverityBadge extends StatelessWidget {
@@ -29,6 +29,8 @@ class SeverityBadge extends StatelessWidget {
         return AppColors.moderate;
       case SeverityLevel.severe:
         return AppColors.severe;
+      case SeverityLevel.unknown:
+        return AppColors.unknown;
     }
   }
 
@@ -40,6 +42,8 @@ class SeverityBadge extends StatelessWidget {
         return Icons.warning_amber_rounded;
       case SeverityLevel.severe:
         return Icons.emergency_outlined;
+      case SeverityLevel.unknown:
+        return Icons.help_outline_rounded;
     }
   }
 

@@ -82,6 +82,49 @@ class HomeScreen extends ConsumerWidget {
               // ── Input mode cards ──────────────────────────────
               _buildCardGrid(context, ref, loc),
 
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 560),
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFEAF0F3),
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(color: const Color(0xFFCAD6DC)),
+                  ),
+                  child: const Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(Icons.info_outline_rounded,
+                          color: Color(0xFF405663)),
+                      SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Prototype demonstration',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w700,
+                                color: Color(0xFF243943),
+                              ),
+                            ),
+                            SizedBox(height: 4),
+                            Text(
+                              'Use fictional details only. This prototype is not medical advice or emergency care.',
+                              style: TextStyle(
+                                height: 1.4,
+                                color: Color(0xFF344B56),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+
               const SizedBox(height: 32),
             ],
           ),

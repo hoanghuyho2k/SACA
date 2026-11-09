@@ -19,6 +19,7 @@ class AppColors {
   static const Color severe = Color(0xFFC2281E);
   static const Color moderate = Color(0xFFD3AA1D); // or F9A825
   static const Color mild = Color(0xFF2C7D4E);
+  static const Color unknown = Color(0xFF52616B);
 
   // ── Specific Card Colors ─────────────────────────────────────
   static const Color voiceModeCard = Color(0xFF2D7D52);
