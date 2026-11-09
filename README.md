@@ -230,6 +230,44 @@ Kriol: bodi hot
 
 ---
 
+# Cloud Demo Deployment
+
+The repository includes a Render Blueprint and Dockerfile for a single-origin web demo. The Docker build compiles the Flutter web client and serves it alongside the FastAPI API.
+
+## Deploy on Render
+
+1. Merge this deployment setup into the repository's default branch.
+2. In Render, choose **New → Blueprint**, connect the private `hoanghuyho2k/SACA` repository, and select its default branch.
+3. Review the `saca-assessment-demo` web service and deploy it.
+4. When the deploy is live, open the service URL. Check `/health` for `{"status":"ok"}`.
+
+The Blueprint uses Render's free web service in Singapore. Free services sleep after 15 minutes without traffic, so the first request after inactivity can take about a minute to start. This is suitable for a portfolio demo, not a production healthcare service.
+
+## Local development
+
+Run the API from the repository root:
+
+```bash
+pip install -r requirements.txt
+uvicorn backend.app:app --reload
+```
+
+Run the Flutter client in another terminal:
+
+```bash
+cd frontend
+flutter pub get
+flutter run -d chrome --dart-define=SACA_API_BASE_URL=http://localhost:8000
+```
+
+For Android emulators, the client uses `http://10.0.2.2:8000` by default. Set `SACA_API_BASE_URL` at build time when the API is hosted separately.
+
+## Demo safety
+
+SACA is an academic prototype for demonstrating a software and machine-learning workflow. It has not been established as a clinically validated medical device. Do not enter real, identifying, or sensitive health information. The app is not a diagnosis and does not replace a qualified health professional or emergency services. Use only fictional examples during a portfolio demonstration.
+
+---
+
 # Backend API
 
 ## Start Backend
