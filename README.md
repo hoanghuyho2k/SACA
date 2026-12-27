@@ -36,6 +36,33 @@ The system predicts:
 
 ---
 
+**[Live demo](https://saca-assessment-demo.onrender.com)** · [API docs](https://saca-assessment-demo.onrender.com/docs)
+(free hosting: the first request after idle can take up to a minute; use fictional symptoms only)
+
+[![CI](https://github.com/hoanghuyho2k/SACA/actions/workflows/ci.yml/badge.svg)](https://github.com/hoanghuyho2k/SACA/actions/workflows/ci.yml)
+
+## Engineering improvements (post-course hardening)
+
+After the course, I audited the backend and fixed safety, correctness and robustness issues.
+Each fix is covered by automated tests.
+
+| Issue found | Impact | Fix |
+| --- | --- | --- |
+| The app only calls `/final_assessment`, but Kriol translation and emergency-phrase detection ran only in `/start_assessment` | Kriol "mi no kyan briit" (*I cannot breathe*) and "mi chest pein bad" (*severe chest pain*) were triaged as **moderate** | The same Kriol pipeline now runs inside the final assessment. Red-flag phrases force **severe**; urgent phrases are never **mild** |
+| Symptom matching used raw substrings | "photo s**hoot**" set the fever flag (matching "hot"); "I can breathe fine" set breathing difficulty | Word-boundary matching and explicit breathing-difficulty phrases |
+| Australian spelling "diarrhoea" was not detected (only "diarrhea") | Models were missing a key symptom | Both spellings are matched |
+| A mistyped `model_type` silently fell back to Random Forest | The emergency safety rules could be skipped | Strict validation returns **422** |
+| No input validation (pain score -5 or 999, any language, unbounded text) | Invalid data reached the models; a 35k-character request took 1.2 s | Pydantic constraints (ranges, enums, length limits) |
+| Lexicon lookups re-normalised every dictionary entry on every request | 6.7 ms per assessment | Lookups precomputed at startup: **1.7 ms (about 4x faster)** |
+| One 960-line `app.py` with no tests; a 221 MB virtualenv committed | Hard to change safely | Split into `lexicon` / `triage` / `schemas` / `app` modules; 41 pytest tests; CI runs the tests, builds the Docker image and smoke-tests the container |
+
+I compared old and new behaviour on 500 randomised questionnaires: every severity change
+traced back to one of the fixes above.
+
+> **Safety policy note:** the red-flag/urgent phrase lists come from the project's emergency
+> lexicon and were chosen conservatively by a software engineer, not a clinician. A real
+> deployment would need clinical review.
+
 # Project Objectives
 
 The project aims to:
@@ -78,25 +105,19 @@ The project aims to:
 
 ```text
 SACA/
-│
 ├── backend/
-│   ├── app.py
-│   ├── prepare_triage_dataset.py
-│   ├── train_triage_models.py
-│   ├── test_cases_evaluation.py
-│   ├── trained_models/
-│   ├── data/
-│   │   ├── raw/
-│   │   └── processed/
-│   └── requirements.txt
-│
-├── frontend/
-│   ├── lib/
-│   ├── assets/
-│   ├── android/
-│   └── pubspec.yaml
-│
-└── README.md
+│   ├── app.py            # FastAPI routes + same-origin Flutter web hosting
+│   ├── lexicon.py        # Kriol/English lexicons, translation, word-boundary matching
+│   ├── triage.py         # feature extraction, safety rules, hybrid ML prediction
+│   ├── schemas.py        # validated request bodies
+│   ├── trained_models/   # serialized LR / RF / SVM models + hybrid config
+│   └── prepare_triage_dataset.py, train_triage_models.py, test_cases_evaluation.py
+├── data/processed/       # Kriol dictionary, phrases, symptom and emergency maps
+├── frontend/             # Flutter app (web, Android)
+├── tests/                # pytest suite (lexicon, triage rules, API contract)
+├── Dockerfile            # Flutter web build + Python runtime in one image
+├── render.yaml           # Render Blueprint for the free demo
+└── .github/workflows/    # CI: tests, Docker build, container smoke test
 ```
 
 ---
@@ -236,7 +257,7 @@ The repository includes a Render Blueprint and Dockerfile for a single-origin we
 
 ## Deploy on Render
 
-1. Merge this deployment setup into the repository's default branch.
+1. The Blueprint is already set up on the default branch; Render redeploys automatically on pushes to it (auto-deploy is on by default).
 2. In Render, choose **New → Blueprint**, connect the private `hoanghuyho2k/SACA` repository, and select its default branch.
 3. Review the `saca-assessment-demo` web service and deploy it.
 4. When the deploy is live, open the service URL. Check `/health` for `{"status":"ok"}`.
@@ -272,15 +293,16 @@ SACA is an academic prototype for demonstrating a software and machine-learning 
 
 ## Start Backend
 
+Run from the repository root (the backend is a Python package):
+
 ```bash
-cd backend
+python3 -m venv .venv
+source .venv/bin/activate
 
-python3 -m venv venv
-source venv/bin/activate
+pip install -r requirements-dev.txt
 
-pip install -r requirements.txt
-
-uvicorn app:app --reload
+uvicorn backend.app:app --reload
+python -m pytest            # run the test suite
 ```
 
 Backend URL:
